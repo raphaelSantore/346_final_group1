@@ -1,0 +1,36 @@
+Dependencies for Project 'project', Target 'Target 1': (DO NOT MODIFY !)
+CompilerVersion: 6240000::V6.24::ARMCLANG
+F (.\main.c)(0x6B1365E2)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char-D__EVAL -gdwarf-4 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../../Headers-I./RTE/_Target_1-IC:/Users/alvin/AppData/Local/Arm/Packs/ARM/CMSIS/6.3.0/CMSIS/Core/Include-IC:/Users/alvin/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/3.1.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-D__UVISION_VERSION="543" -DSTM32L476xx -D_RTE_-o ./objects/main.o -MMD)
+I (stm32l476xx.h)(0x6AAC2104)
+I (C:\Users\alvin\AppData\Local\Arm\Packs\ARM\CMSIS\6.3.0\CMSIS\Core\Include\core_cm4.h)(0x6AA0318A)
+I (system_stm32l4xx.h)(0x6AAC2538)
+I (SysClock.h)(0x6ABBCF50)
+I (config.h)(0x6B13659D)
+I (stepper.h)(0x6B1365AD)
+I (limits.h)(0x6B1365CA)
+F (.\startup_stm32l476xx.s)(0x6AAC2104)(--cpu Cortex-M4.fp.sp --pd "__EVAL SETA 1" -g --diag_suppress=A1950W-I.\RTE\_Target_1-IC:\Users\alvin\AppData\Local\Arm\Packs\ARM\CMSIS\6.3.0\CMSIS\Core\Include-IC:\Users\alvin\AppData\Local\Arm\Packs\Keil\STM32L4xx_DFP\3.1.0\Drivers\CMSIS\Device\ST\STM32L4xx\Include--pd "__UVISION_VERSION SETA 543"--pd "STM32L476xx SETA 1"--pd "_RTE_ SETA 1"--list .\listings\startup_stm32l476xx.lst--xref -o .\objects\startup_stm32l476xx.o--depend .\objects\startup_stm32l476xx.d)
+F (.\stm32l476xx.h)(0x6AAC2104)()
+F (.\SysClock.c)(0x6ABBCF50)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char-D__EVAL -gdwarf-4 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../../Headers-I./RTE/_Target_1-IC:/Users/alvin/AppData/Local/Arm/Packs/ARM/CMSIS/6.3.0/CMSIS/Core/Include-IC:/Users/alvin/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/3.1.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-D__UVISION_VERSION="543" -DSTM32L476xx -D_RTE_-o ./objects/sysclock.o -MMD)
+I (SysClock.h)(0x6ABBCF50)
+I (stm32l476xx.h)(0x6AAC2104)
+I (C:\Users\alvin\AppData\Local\Arm\Packs\ARM\CMSIS\6.3.0\CMSIS\Core\Include\core_cm4.h)(0x6AA0318A)
+I (system_stm32l4xx.h)(0x6AAC2538)
+F (.\config.h)(0x6B13659D)()
+F (.\stepper.c)(0x6B1365BB)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char-D__EVAL -gdwarf-4 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../../Headers-I./RTE/_Target_1-IC:/Users/alvin/AppData/Local/Arm/Packs/ARM/CMSIS/6.3.0/CMSIS/Core/Include-IC:/Users/alvin/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/3.1.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-D__UVISION_VERSION="543" -DSTM32L476xx -D_RTE_-o ./objects/stepper.o -MMD)
+I (stm32l476xx.h)(0x6AAC2104)
+I (C:\Users\alvin\AppData\Local\Arm\Packs\ARM\CMSIS\6.3.0\CMSIS\Core\Include\core_cm4.h)(0x6AA0318A)
+I (system_stm32l4xx.h)(0x6AAC2538)
+I (config.h)(0x6B13659D)
+I (stepper.h)(0x6B1365AD)
+F (.\stepper.h)(0x6B1365AD)()
+F (..\Fall 2026\Embedded Systems\P-2 Files\Project 2\system_stm32l4xx.c)(0x6B071B4E)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char-D__EVAL -gdwarf-4 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../../Headers-I./RTE/_Target_1-IC:/Users/alvin/AppData/Local/Arm/Packs/ARM/CMSIS/6.3.0/CMSIS/Core/Include-IC:/Users/alvin/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/3.1.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-D__UVISION_VERSION="543" -DSTM32L476xx -D_RTE_-o ./objects/system_stm32l4xx.o -MMD)
+I (..\Fall 2026\Embedded Systems\P-2 Files\Project 2\stm32l476xx.h)(0x6AAC2104)
+I (C:\Users\alvin\AppData\Local\Arm\Packs\ARM\CMSIS\6.3.0\CMSIS\Core\Include\core_cm4.h)(0x6AA0318A)
+I (..\Fall 2026\Embedded Systems\P-2 Files\Project 2\system_stm32l4xx.h)(0x6AAC2538)
+F (.\limits.c)(0x6B1365D1)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char-D__EVAL -gdwarf-4 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../../Headers-I./RTE/_Target_1-IC:/Users/alvin/AppData/Local/Arm/Packs/ARM/CMSIS/6.3.0/CMSIS/Core/Include-IC:/Users/alvin/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/3.1.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-D__UVISION_VERSION="543" -DSTM32L476xx -D_RTE_-o ./objects/limits.o -MMD)
+I (stm32l476xx.h)(0x6AAC2104)
+I (C:\Users\alvin\AppData\Local\Arm\Packs\ARM\CMSIS\6.3.0\CMSIS\Core\Include\core_cm4.h)(0x6AA0318A)
+I (system_stm32l4xx.h)(0x6AAC2538)
+I (config.h)(0x6B13659D)
+I (stepper.h)(0x6B1365AD)
+I (limits.h)(0x6B1365CA)
