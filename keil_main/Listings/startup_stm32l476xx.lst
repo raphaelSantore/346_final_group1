@@ -8,8 +8,8 @@ ARM Macro Assembler    Page 1
                        ************************
     2 00000000         ; @file    startup_stm32l476xx.s
     3 00000000         ; @author  Yifeng Zhu
-    4 00000000         ; @version V4.1.0
-    5 00000000         ; @date    Jan. 12, 2023
+    4 00000000         ; @version V2.1.0
+    5 00000000         ; @date    May-17-2015
     6 00000000         ; @note    
     7 00000000         ; @brief   This is a modified startup code to support As
                        sembly Programs without
@@ -25,7 +25,8 @@ ARM Macro Assembler    Page 1
                        with ARM Cortex-M 
    16 00000000         ;           Microcontrollers in Assembly Language and C,
                         Yifeng Zhu, 
-   17 00000000         ;
+   17 00000000         ;           ISBN-13: 978-0982692639, ISBN-10: 0982692633
+                       
    18 00000000         ; @attension
    19 00000000         ;           This code is provided for education purpose.
                         The author shall not be 
@@ -62,13 +63,13 @@ ARM Macro Assembler    Page 1
    40 00000000         ;*******************************************************
                        ************************
    41 00000000         ;*
-   42 00000000         ;* Redistribution and use in source and binary forms, wi
 
 
 
 ARM Macro Assembler    Page 2 
 
 
+   42 00000000         ;* Redistribution and use in source and binary forms, wi
                        th or without modification,
    43 00000000         ;* are permitted provided that the following conditions 
                        are met:
@@ -127,13 +128,13 @@ ARM Macro Assembler    Page 2
    76 00000000                 IMPORT           |Image$$ER_IROM1$$RO$$Base| ; S
                                                             tart of RO output s
                                                             ection
-   77 00000000                 IMPORT           |Image$$ER_IROM1$$RO$$Limit| ; 
 
 
 
 ARM Macro Assembler    Page 3 
 
 
+   77 00000000                 IMPORT           |Image$$ER_IROM1$$RO$$Limit| ; 
                                                             First byte beyond t
                                                             he end of RO output
                                                              section
@@ -185,44 +186,44 @@ ARM Macro Assembler    Page 3
                        ******************************************
   106 00000000         
   107 00000000         
-  108 00000000 00000400 
+  108 00000000 00001000 
                        Stack_Size
-                               EQU              0x400       ;
+                               EQU              0x1000      ;
   109 00000000         
   110 00000000                 AREA             STACK, NOINIT, READWRITE, ALIGN
 =3
   111 00000000         Stack_Mem
-                               SPACE            Stack_Size
 
 
 
 ARM Macro Assembler    Page 4 
 
 
-  112 00000400         __initial_sp
-  113 00000400         
-  114 00000400         
-  115 00000400         ; <h> Heap Configuration
-  116 00000400         ;   <o>  Heap Size (in Bytes) <0x0-0xFFFFFFFF:8>
-  117 00000400         ; </h>
-  118 00000400         
-  119 00000400 00000200 
+                               SPACE            Stack_Size
+  112 00001000         __initial_sp
+  113 00001000         
+  114 00001000         
+  115 00001000         ; <h> Heap Configuration
+  116 00001000         ;   <o>  Heap Size (in Bytes) <0x0-0xFFFFFFFF:8>
+  117 00001000         ; </h>
+  118 00001000         
+  119 00001000 00000500 
                        Heap_Size
-                               EQU              0x200       ;
-  120 00000400         
-  121 00000400                 AREA             HEAP, NOINIT, READWRITE, ALIGN=
+                               EQU              0x500       ;
+  120 00001000         
+  121 00001000                 AREA             HEAP, NOINIT, READWRITE, ALIGN=
 3
   122 00000000         __heap_base
   123 00000000         Heap_Mem
                                SPACE            Heap_Size
-  124 00000200         __heap_limit
-  125 00000200         
-  126 00000200                 PRESERVE8
-  127 00000200                 THUMB
-  128 00000200         
-  129 00000200         
-  130 00000200         ; Vector Table Mapped to Address 0 at Reset
-  131 00000200                 AREA             RESET, DATA, READONLY
+  124 00000500         __heap_limit
+  125 00000500         
+  126 00000500                 PRESERVE8
+  127 00000500                 THUMB
+  128 00000500         
+  129 00000500         
+  130 00000500         ; Vector Table Mapped to Address 0 at Reset
+  131 00000500                 AREA             RESET, DATA, READONLY
   132 00000000                 EXPORT           __Vectors
   133 00000000                 EXPORT           __Vectors_End
   134 00000000                 EXPORT           __Vectors_Size
@@ -257,13 +258,13 @@ ARM Macro Assembler    Page 4
   152 00000040         
   153 00000040         ; External Interrupts
   154 00000040 00000000        DCD              WWDG_IRQHandler 
-                                                            ; Window WatchDog
 
 
 
 ARM Macro Assembler    Page 5 
 
 
+                                                            ; Window WatchDog
   155 00000044 00000000        DCD              PVD_PVM_IRQHandler ; PVD/PVM1/P
                                                             VM2/PVM3/PVM4 throu
                                                             gh EXTI Line detect
@@ -322,13 +323,13 @@ ARM Macro Assembler    Page 5
   187 000000C4 00000000        DCD              I2C2_EV_IRQHandler ; I2C2 Event
                                                             
   188 000000C8 00000000        DCD              I2C2_ER_IRQHandler ; I2C2 Error
-                                                            
 
 
 
 ARM Macro Assembler    Page 6 
 
 
+                                                            
   189 000000CC 00000000        DCD              SPI1_IRQHandler ; SPI1
   190 000000D0 00000000        DCD              SPI2_IRQHandler ; SPI2
   191 000000D4 00000000        DCD              USART1_IRQHandler ; USART1
@@ -387,13 +388,13 @@ ARM Macro Assembler    Page 6
   220 00000148 00000000        DCD              LPTIM2_IRQHandler 
                                                             ; LP TIM2 interrupt
                                                             
-  221 0000014C 00000000        DCD              OTG_FS_IRQHandler ; USB OTG FS
 
 
 
 ARM Macro Assembler    Page 7 
 
 
+  221 0000014C 00000000        DCD              OTG_FS_IRQHandler ; USB OTG FS
   222 00000150 00000000        DCD              DMA2_Channel6_IRQHandler 
                                                             ; DMA2 Channel 6
   223 00000154 00000000        DCD              DMA2_Channel7_IRQHandler 
@@ -450,139 +451,138 @@ ARM Macro Assembler    Page 7
   253 00000000         
   254 00000000         ;******************** Added by Dr. Zhu *****************
                        ************************************
-  255 00000000         ; Copy the RW data segment from Flash to SRAM
-  256 00000000                 import           |Load$$RW_IRAM1$$Base|
-  257 00000000         ;LDR r0, =|Image$$ER_IROM1$$RW$$Base|   ; Note this fail
+  255 00000000         ; Copy the RW Data from Flash to RAM 
+  256 00000000 4816            LDR              r0, =|Image$$ER_IROM1$$RO$$Limi
 
 
 
 ARM Macro Assembler    Page 8 
 
 
-                       s on Compiler 6 due to padding
-  258 00000000 4817            LDR              r0, =|Load$$RW_IRAM1$$Base|
-  259 00000002 4918            LDR              r1, =|Image$$RW_IRAM1$$RW$$Base
-|
-  260 00000004 4B18            LDR              r3, =|Image$$RW_IRAM1$$RW$$Limi
 t|
-  261 00000006         Copy_RW_Segment
-  262 00000006 4299            CMP              r1, r3
-  263 00000008 BF3C F850 
+  257 00000002 4917            LDR              r1, =|Image$$RW_IRAM1$$RW$$Base
+|
+  258 00000004 4B17            LDR              r3, =|Image$$RW_IRAM1$$ZI$$Base
+|
+  259 00000006 4299    Copy_RW CMP              r1, r3
+  260 00000008 BF3C F850 
               2B04             LDRCC            r2, [r0], #4
-  264 0000000E F841 2B04       STRCC            r2, [r1], #4
-  265 00000012 D3F8            BCC              Copy_RW_Segment
-  266 00000014         
-  267 00000014         ; Copy the ZI data segment from Flash to SRAM
-  268 00000014 4B15            LDR              r3, =|Image$$RW_IRAM1$$ZI$$Base
-|
-  269 00000016 4916            LDR              r1, =|Image$$RW_IRAM1$$ZI$$Limi
+  261 0000000E F841 2B04       STRCC            r2, [r1], #4
+  262 00000012 D3F8            BCC              Copy_RW
+  263 00000014         
+  264 00000014         ; Copy the ZI Data from Flash to RAM
+  265 00000014 4914            LDR              r1, =|Image$$RW_IRAM1$$ZI$$Limi
 t|
-  270 00000018 F04F 0200       MOV              r2, #0
-  271 0000001C         Init_ZI_Segment
-  272 0000001C 428B            CMP              r3, r1
-  273 0000001E BF38 F843 
+  266 00000016 F04F 0200       MOV              r2, #0
+  267 0000001A 428B    Initialize_ZI
+                               CMP              r3, r1
+  268 0000001C BF38 F843 
               2B04             STRCC            r2, [r3], #4
-  274 00000024 D3FA            BCC              Init_ZI_Segment
-  275 00000026         
-  276 00000026         ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  269 00000022 D3FA            BCC              Initialize_ZI
+  270 00000024         
+  271 00000024         ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
                        ;;;;;;;;;;;;;;;;;;;;;;
-  277 00000026         ; Enable FPU
-  278 00000026         ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  272 00000024         ; Enable FPU
+  273 00000024         ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
                        ;;;;;;;;;;;;;;;;;;;;;;
-  279 00000026         ; CPACR is located at address 0xE000ED88
-  280 00000026 F8DF 004C       LDR.W            R0, =0xE000ED88
-  281 0000002A         ; Read CPACR
-  282 0000002A 6801            LDR              R1, [R0]
-  283 0000002C         ; Set bits 20-23 to enable CP10 and CP11 coprocessors
-  284 0000002C F441 0170       ORR              R1, R1, #(0xF << 20)
-  285 00000030         ; Write back the modified value to the CPACR
-  286 00000030 6001            STR              R1, [R0]    ; wait for store to
+  274 00000024         ; CPACR is located at address 0xE000ED88
+  275 00000024 F8DF 0044       LDR.W            R0, =0xE000ED88
+  276 00000028         ; Read CPACR
+  277 00000028 6801            LDR              R1, [R0]
+  278 0000002A         ; Set bits 20-23 to enable CP10 and CP11 coprocessors
+  279 0000002A F441 0170       ORR              R1, R1, #(0xF << 20)
+  280 0000002E         ; Write back the modified value to the CPACR
+  281 0000002E 6001            STR              R1, [R0]    ; wait for store to
                                                              complete
-  287 00000032 F3BF 8F4F       DSB
-  288 00000036         ;reset pipeline now the FPU is enabled
-  289 00000036 F3BF 8F6F       ISB
-  290 0000003A         ;******************** END ******************************
+  282 00000030 F3BF 8F4F       DSB
+  283 00000034         ;reset pipeline now the FPU is enabled
+  284 00000034 F3BF 8F6F       ISB
+  285 00000038         ;******************** END ******************************
                        **************************************
-  291 0000003A 480F            LDR              R0, =__main
-  292 0000003C 4700            BX               R0
-  293 0000003E                 ENDP
-  294 0000003E         
-  295 0000003E         ; Dummy Exception Handlers (infinite loops which can be 
+  286 00000038 480D            LDR              R0, =__main
+  287 0000003A 4700            BX               R0
+  288 0000003C                 ENDP
+  289 0000003C         
+  290 0000003C         ; Dummy Exception Handlers (infinite loops which can be 
                        modified)
-  296 0000003E         
-  297 0000003E         NMI_Handler
+  291 0000003C         
+  292 0000003C         NMI_Handler
                                PROC
-  298 0000003E                 EXPORT           NMI_Handler                [WEA
+  293 0000003C                 EXPORT           NMI_Handler                [WEA
+K]
+  294 0000003C E7FE            B                .
+  295 0000003E                 ENDP
+  297 0000003E         HardFault_Handler
+                               PROC
+  298 0000003E                 EXPORT           HardFault_Handler          [WEA
 K]
   299 0000003E E7FE            B                .
   300 00000040                 ENDP
-  302 00000040         HardFault_Handler
-                               PROC
 
 
 
 ARM Macro Assembler    Page 9 
 
 
-  303 00000040                 EXPORT           HardFault_Handler          [WEA
+  302 00000040         MemManage_Handler
+                               PROC
+  303 00000040                 EXPORT           MemManage_Handler          [WEA
 K]
   304 00000040 E7FE            B                .
   305 00000042                 ENDP
-  307 00000042         MemManage_Handler
+  307 00000042         BusFault_Handler
                                PROC
-  308 00000042                 EXPORT           MemManage_Handler          [WEA
+  308 00000042                 EXPORT           BusFault_Handler           [WEA
 K]
   309 00000042 E7FE            B                .
   310 00000044                 ENDP
-  312 00000044         BusFault_Handler
+  312 00000044         UsageFault_Handler
                                PROC
-  313 00000044                 EXPORT           BusFault_Handler           [WEA
+  313 00000044                 EXPORT           UsageFault_Handler         [WEA
 K]
   314 00000044 E7FE            B                .
   315 00000046                 ENDP
-  317 00000046         UsageFault_Handler
+  316 00000046         SVC_Handler
                                PROC
-  318 00000046                 EXPORT           UsageFault_Handler         [WEA
+  317 00000046                 EXPORT           SVC_Handler                [WEA
 K]
-  319 00000046 E7FE            B                .
-  320 00000048                 ENDP
-  321 00000048         SVC_Handler
+  318 00000046 E7FE            B                .
+  319 00000048                 ENDP
+  321 00000048         DebugMon_Handler
                                PROC
-  322 00000048                 EXPORT           SVC_Handler                [WEA
+  322 00000048                 EXPORT           DebugMon_Handler           [WEA
 K]
   323 00000048 E7FE            B                .
   324 0000004A                 ENDP
-  326 0000004A         DebugMon_Handler
+  325 0000004A         PendSV_Handler
                                PROC
-  327 0000004A                 EXPORT           DebugMon_Handler           [WEA
+  326 0000004A                 EXPORT           PendSV_Handler             [WEA
 K]
-  328 0000004A E7FE            B                .
-  329 0000004C                 ENDP
-  330 0000004C         PendSV_Handler
+  327 0000004A E7FE            B                .
+  328 0000004C                 ENDP
+  329 0000004C         SysTick_Handler
                                PROC
-  331 0000004C                 EXPORT           PendSV_Handler             [WEA
+  330 0000004C                 EXPORT           SysTick_Handler            [WEA
 K]
-  332 0000004C E7FE            B                .
-  333 0000004E                 ENDP
-  334 0000004E         SysTick_Handler
+  331 0000004C E7FE            B                .
+  332 0000004E                 ENDP
+  333 0000004E         
+  334 0000004E         Default_Handler
                                PROC
-  335 0000004E                 EXPORT           SysTick_Handler            [WEA
-K]
-  336 0000004E E7FE            B                .
-  337 00000050                 ENDP
-  338 00000050         
-  339 00000050         Default_Handler
-                               PROC
-  340 00000050         
-  341 00000050                 EXPORT           WWDG_IRQHandler                
+  335 0000004E         
+  336 0000004E                 EXPORT           WWDG_IRQHandler                
    [WEAK]
-  342 00000050                 EXPORT           PVD_PVM_IRQHandler             
+  337 0000004E                 EXPORT           PVD_PVM_IRQHandler             
    [WEAK]
-  343 00000050                 EXPORT           TAMP_STAMP_IRQHandler          
+  338 0000004E                 EXPORT           TAMP_STAMP_IRQHandler          
    [WEAK]
-  344 00000050                 EXPORT           RTC_WKUP_IRQHandler            
+  339 0000004E                 EXPORT           RTC_WKUP_IRQHandler            
    [WEAK]
-  345 00000050                 EXPORT           FLASH_IRQHandler               
+  340 0000004E                 EXPORT           FLASH_IRQHandler               
+   [WEAK]
+  341 0000004E                 EXPORT           RCC_IRQHandler                 
+   [WEAK]
+  342 0000004E                 EXPORT           EXTI0_IRQHandler               
 
 
 
@@ -590,63 +590,63 @@ ARM Macro Assembler    Page 10
 
 
    [WEAK]
-  346 00000050                 EXPORT           RCC_IRQHandler                 
+  343 0000004E                 EXPORT           EXTI1_IRQHandler               
    [WEAK]
-  347 00000050                 EXPORT           EXTI0_IRQHandler               
+  344 0000004E                 EXPORT           EXTI2_IRQHandler               
    [WEAK]
-  348 00000050                 EXPORT           EXTI1_IRQHandler               
+  345 0000004E                 EXPORT           EXTI3_IRQHandler               
    [WEAK]
-  349 00000050                 EXPORT           EXTI2_IRQHandler               
+  346 0000004E                 EXPORT           EXTI4_IRQHandler               
    [WEAK]
-  350 00000050                 EXPORT           EXTI3_IRQHandler               
+  347 0000004E                 EXPORT           DMA1_Channel1_IRQHandler       
    [WEAK]
-  351 00000050                 EXPORT           EXTI4_IRQHandler               
+  348 0000004E                 EXPORT           DMA1_Channel2_IRQHandler       
    [WEAK]
-  352 00000050                 EXPORT           DMA1_Channel1_IRQHandler       
+  349 0000004E                 EXPORT           DMA1_Channel3_IRQHandler       
    [WEAK]
-  353 00000050                 EXPORT           DMA1_Channel2_IRQHandler       
+  350 0000004E                 EXPORT           DMA1_Channel4_IRQHandler       
    [WEAK]
-  354 00000050                 EXPORT           DMA1_Channel3_IRQHandler       
+  351 0000004E                 EXPORT           DMA1_Channel5_IRQHandler       
    [WEAK]
-  355 00000050                 EXPORT           DMA1_Channel4_IRQHandler       
+  352 0000004E                 EXPORT           DMA1_Channel6_IRQHandler       
    [WEAK]
-  356 00000050                 EXPORT           DMA1_Channel5_IRQHandler       
+  353 0000004E                 EXPORT           DMA1_Channel7_IRQHandler       
    [WEAK]
-  357 00000050                 EXPORT           DMA1_Channel6_IRQHandler       
+  354 0000004E                 EXPORT           ADC1_2_IRQHandler              
    [WEAK]
-  358 00000050                 EXPORT           DMA1_Channel7_IRQHandler       
+  355 0000004E                 EXPORT           CAN1_TX_IRQHandler             
    [WEAK]
-  359 00000050                 EXPORT           ADC1_2_IRQHandler              
+  356 0000004E                 EXPORT           CAN1_RX0_IRQHandler            
    [WEAK]
-  360 00000050                 EXPORT           CAN1_TX_IRQHandler             
+  357 0000004E                 EXPORT           CAN1_RX1_IRQHandler            
    [WEAK]
-  361 00000050                 EXPORT           CAN1_RX0_IRQHandler            
+  358 0000004E                 EXPORT           CAN1_SCE_IRQHandler            
    [WEAK]
-  362 00000050                 EXPORT           CAN1_RX1_IRQHandler            
+  359 0000004E                 EXPORT           EXTI9_5_IRQHandler             
    [WEAK]
-  363 00000050                 EXPORT           CAN1_SCE_IRQHandler            
+  360 0000004E                 EXPORT           TIM1_BRK_TIM15_IRQHandler      
    [WEAK]
-  364 00000050                 EXPORT           EXTI9_5_IRQHandler             
+  361 0000004E                 EXPORT           TIM1_UP_TIM16_IRQHandler       
    [WEAK]
-  365 00000050                 EXPORT           TIM1_BRK_TIM15_IRQHandler      
+  362 0000004E                 EXPORT           TIM1_TRG_COM_TIM17_IRQHandler  
    [WEAK]
-  366 00000050                 EXPORT           TIM1_UP_TIM16_IRQHandler       
+  363 0000004E                 EXPORT           TIM1_CC_IRQHandler             
    [WEAK]
-  367 00000050                 EXPORT           TIM1_TRG_COM_TIM17_IRQHandler  
+  364 0000004E                 EXPORT           TIM2_IRQHandler                
    [WEAK]
-  368 00000050                 EXPORT           TIM1_CC_IRQHandler             
+  365 0000004E                 EXPORT           TIM3_IRQHandler                
    [WEAK]
-  369 00000050                 EXPORT           TIM2_IRQHandler                
+  366 0000004E                 EXPORT           TIM4_IRQHandler                
    [WEAK]
-  370 00000050                 EXPORT           TIM3_IRQHandler                
+  367 0000004E                 EXPORT           I2C1_EV_IRQHandler             
    [WEAK]
-  371 00000050                 EXPORT           TIM4_IRQHandler                
+  368 0000004E                 EXPORT           I2C1_ER_IRQHandler             
    [WEAK]
-  372 00000050                 EXPORT           I2C1_EV_IRQHandler             
+  369 0000004E                 EXPORT           I2C2_EV_IRQHandler             
    [WEAK]
-  373 00000050                 EXPORT           I2C1_ER_IRQHandler             
+  370 0000004E                 EXPORT           I2C2_ER_IRQHandler             
    [WEAK]
-  374 00000050                 EXPORT           I2C2_EV_IRQHandler             
+  371 0000004E                 EXPORT           SPI1_IRQHandler                
    [WEAK]
 
 
@@ -654,65 +654,65 @@ ARM Macro Assembler    Page 10
 ARM Macro Assembler    Page 11 
 
 
-  375 00000050                 EXPORT           I2C2_ER_IRQHandler             
+  372 0000004E                 EXPORT           SPI2_IRQHandler                
    [WEAK]
-  376 00000050                 EXPORT           SPI1_IRQHandler                
+  373 0000004E                 EXPORT           USART1_IRQHandler              
    [WEAK]
-  377 00000050                 EXPORT           SPI2_IRQHandler                
+  374 0000004E                 EXPORT           USART2_IRQHandler              
    [WEAK]
-  378 00000050                 EXPORT           USART1_IRQHandler              
+  375 0000004E                 EXPORT           USART3_IRQHandler              
    [WEAK]
-  379 00000050                 EXPORT           USART2_IRQHandler              
+  376 0000004E                 EXPORT           EXTI15_10_IRQHandler           
    [WEAK]
-  380 00000050                 EXPORT           USART3_IRQHandler              
+  377 0000004E                 EXPORT           RTC_Alarm_IRQHandler           
    [WEAK]
-  381 00000050                 EXPORT           EXTI15_10_IRQHandler           
+  378 0000004E                 EXPORT           DFSDM3_IRQHandler              
    [WEAK]
-  382 00000050                 EXPORT           RTC_Alarm_IRQHandler           
+  379 0000004E                 EXPORT           TIM8_BRK_IRQHandler            
    [WEAK]
-  383 00000050                 EXPORT           DFSDM3_IRQHandler              
+  380 0000004E                 EXPORT           TIM8_UP_IRQHandler             
    [WEAK]
-  384 00000050                 EXPORT           TIM8_BRK_IRQHandler            
+  381 0000004E                 EXPORT           TIM8_TRG_COM_IRQHandler        
    [WEAK]
-  385 00000050                 EXPORT           TIM8_UP_IRQHandler             
+  382 0000004E                 EXPORT           TIM8_CC_IRQHandler             
    [WEAK]
-  386 00000050                 EXPORT           TIM8_TRG_COM_IRQHandler        
+  383 0000004E                 EXPORT           ADC3_IRQHandler                
    [WEAK]
-  387 00000050                 EXPORT           TIM8_CC_IRQHandler             
+  384 0000004E                 EXPORT           FMC_IRQHandler                 
    [WEAK]
-  388 00000050                 EXPORT           ADC3_IRQHandler                
+  385 0000004E                 EXPORT           SDMMC1_IRQHandler              
    [WEAK]
-  389 00000050                 EXPORT           FMC_IRQHandler                 
+  386 0000004E                 EXPORT           TIM5_IRQHandler                
    [WEAK]
-  390 00000050                 EXPORT           SDMMC1_IRQHandler              
+  387 0000004E                 EXPORT           SPI3_IRQHandler                
    [WEAK]
-  391 00000050                 EXPORT           TIM5_IRQHandler                
+  388 0000004E                 EXPORT           UART4_IRQHandler               
    [WEAK]
-  392 00000050                 EXPORT           SPI3_IRQHandler                
+  389 0000004E                 EXPORT           UART5_IRQHandler               
    [WEAK]
-  393 00000050                 EXPORT           UART4_IRQHandler               
+  390 0000004E                 EXPORT           TIM6_DAC_IRQHandler            
    [WEAK]
-  394 00000050                 EXPORT           UART5_IRQHandler               
+  391 0000004E                 EXPORT           TIM7_IRQHandler                
    [WEAK]
-  395 00000050                 EXPORT           TIM6_DAC_IRQHandler            
+  392 0000004E                 EXPORT           DMA2_Channel1_IRQHandler       
    [WEAK]
-  396 00000050                 EXPORT           TIM7_IRQHandler                
+  393 0000004E                 EXPORT           DMA2_Channel2_IRQHandler       
    [WEAK]
-  397 00000050                 EXPORT           DMA2_Channel1_IRQHandler       
+  394 0000004E                 EXPORT           DMA2_Channel3_IRQHandler       
    [WEAK]
-  398 00000050                 EXPORT           DMA2_Channel2_IRQHandler       
+  395 0000004E                 EXPORT           DMA2_Channel4_IRQHandler       
    [WEAK]
-  399 00000050                 EXPORT           DMA2_Channel3_IRQHandler       
+  396 0000004E                 EXPORT           DMA2_Channel5_IRQHandler       
    [WEAK]
-  400 00000050                 EXPORT           DMA2_Channel4_IRQHandler       
+  397 0000004E                 EXPORT           DFSDM0_IRQHandler              
    [WEAK]
-  401 00000050                 EXPORT           DMA2_Channel5_IRQHandler       
+  398 0000004E                 EXPORT           DFSDM1_IRQHandler              
    [WEAK]
-  402 00000050                 EXPORT           DFSDM0_IRQHandler              
+  399 0000004E                 EXPORT           DFSDM2_IRQHandler              
    [WEAK]
-  403 00000050                 EXPORT           DFSDM1_IRQHandler              
+  400 0000004E                 EXPORT           COMP_IRQHandler                
    [WEAK]
-  404 00000050                 EXPORT           DFSDM2_IRQHandler              
+  401 0000004E                 EXPORT           LPTIM1_IRQHandler              
 
 
 
@@ -720,165 +720,160 @@ ARM Macro Assembler    Page 12
 
 
    [WEAK]
-  405 00000050                 EXPORT           COMP_IRQHandler                
+  402 0000004E                 EXPORT           LPTIM2_IRQHandler              
    [WEAK]
-  406 00000050                 EXPORT           LPTIM1_IRQHandler              
+  403 0000004E                 EXPORT           OTG_FS_IRQHandler              
    [WEAK]
-  407 00000050                 EXPORT           LPTIM2_IRQHandler              
+  404 0000004E                 EXPORT           DMA2_Channel6_IRQHandler       
    [WEAK]
-  408 00000050                 EXPORT           OTG_FS_IRQHandler              
+  405 0000004E                 EXPORT           DMA2_Channel7_IRQHandler       
    [WEAK]
-  409 00000050                 EXPORT           DMA2_Channel6_IRQHandler       
+  406 0000004E                 EXPORT           LPUART1_IRQHandler             
    [WEAK]
-  410 00000050                 EXPORT           DMA2_Channel7_IRQHandler       
+  407 0000004E                 EXPORT           QUADSPI_IRQHandler             
    [WEAK]
-  411 00000050                 EXPORT           LPUART1_IRQHandler             
+  408 0000004E                 EXPORT           I2C3_EV_IRQHandler             
    [WEAK]
-  412 00000050                 EXPORT           QUADSPI_IRQHandler             
+  409 0000004E                 EXPORT           I2C3_ER_IRQHandler             
    [WEAK]
-  413 00000050                 EXPORT           I2C3_EV_IRQHandler             
+  410 0000004E                 EXPORT           SAI1_IRQHandler                
    [WEAK]
-  414 00000050                 EXPORT           I2C3_ER_IRQHandler             
+  411 0000004E                 EXPORT           SAI2_IRQHandler                
    [WEAK]
-  415 00000050                 EXPORT           SAI1_IRQHandler                
+  412 0000004E                 EXPORT           SWPMI1_IRQHandler              
    [WEAK]
-  416 00000050                 EXPORT           SAI2_IRQHandler                
+  413 0000004E                 EXPORT           TSC_IRQHandler                 
    [WEAK]
-  417 00000050                 EXPORT           SWPMI1_IRQHandler              
+  414 0000004E                 EXPORT           LCD_IRQHandler                 
    [WEAK]
-  418 00000050                 EXPORT           TSC_IRQHandler                 
+  415 0000004E                 EXPORT           RNG_IRQHandler                 
    [WEAK]
-  419 00000050                 EXPORT           LCD_IRQHandler                 
+  416 0000004E                 EXPORT           FPU_IRQHandler                 
    [WEAK]
-  420 00000050                 EXPORT           RNG_IRQHandler                 
-   [WEAK]
-  421 00000050                 EXPORT           FPU_IRQHandler                 
-   [WEAK]
-  422 00000050         
-  423 00000050         WWDG_IRQHandler
-  424 00000050         PVD_PVM_IRQHandler
-  425 00000050         TAMP_STAMP_IRQHandler
-  426 00000050         RTC_WKUP_IRQHandler
-  427 00000050         FLASH_IRQHandler
-  428 00000050         RCC_IRQHandler
-  429 00000050         EXTI0_IRQHandler
-  430 00000050         EXTI1_IRQHandler
-  431 00000050         EXTI2_IRQHandler
-  432 00000050         EXTI3_IRQHandler
-  433 00000050         EXTI4_IRQHandler
-  434 00000050         DMA1_Channel1_IRQHandler
-  435 00000050         DMA1_Channel2_IRQHandler
-  436 00000050         DMA1_Channel3_IRQHandler
-  437 00000050         DMA1_Channel4_IRQHandler
-  438 00000050         DMA1_Channel5_IRQHandler
-  439 00000050         DMA1_Channel6_IRQHandler
-  440 00000050         DMA1_Channel7_IRQHandler
-  441 00000050         ADC1_2_IRQHandler
-  442 00000050         CAN1_TX_IRQHandler
-  443 00000050         CAN1_RX0_IRQHandler
-  444 00000050         CAN1_RX1_IRQHandler
-  445 00000050         CAN1_SCE_IRQHandler
+  417 0000004E         
+  418 0000004E         WWDG_IRQHandler
+  419 0000004E         PVD_PVM_IRQHandler
+  420 0000004E         TAMP_STAMP_IRQHandler
+  421 0000004E         RTC_WKUP_IRQHandler
+  422 0000004E         FLASH_IRQHandler
+  423 0000004E         RCC_IRQHandler
+  424 0000004E         EXTI0_IRQHandler
+  425 0000004E         EXTI1_IRQHandler
+  426 0000004E         EXTI2_IRQHandler
+  427 0000004E         EXTI3_IRQHandler
+  428 0000004E         EXTI4_IRQHandler
+  429 0000004E         DMA1_Channel1_IRQHandler
+  430 0000004E         DMA1_Channel2_IRQHandler
+  431 0000004E         DMA1_Channel3_IRQHandler
+  432 0000004E         DMA1_Channel4_IRQHandler
+  433 0000004E         DMA1_Channel5_IRQHandler
+  434 0000004E         DMA1_Channel6_IRQHandler
+  435 0000004E         DMA1_Channel7_IRQHandler
+  436 0000004E         ADC1_2_IRQHandler
+  437 0000004E         CAN1_TX_IRQHandler
+  438 0000004E         CAN1_RX0_IRQHandler
+  439 0000004E         CAN1_RX1_IRQHandler
+  440 0000004E         CAN1_SCE_IRQHandler
+  441 0000004E         EXTI9_5_IRQHandler
+  442 0000004E         TIM1_BRK_TIM15_IRQHandler
+  443 0000004E         TIM1_UP_TIM16_IRQHandler
+  444 0000004E         TIM1_TRG_COM_TIM17_IRQHandler
 
 
 
 ARM Macro Assembler    Page 13 
 
 
-  446 00000050         EXTI9_5_IRQHandler
-  447 00000050         TIM1_BRK_TIM15_IRQHandler
-  448 00000050         TIM1_UP_TIM16_IRQHandler
-  449 00000050         TIM1_TRG_COM_TIM17_IRQHandler
-  450 00000050         TIM1_CC_IRQHandler
-  451 00000050         TIM2_IRQHandler
-  452 00000050         TIM3_IRQHandler
-  453 00000050         TIM4_IRQHandler
-  454 00000050         I2C1_EV_IRQHandler
-  455 00000050         I2C1_ER_IRQHandler
-  456 00000050         I2C2_EV_IRQHandler
-  457 00000050         I2C2_ER_IRQHandler
-  458 00000050         SPI1_IRQHandler
-  459 00000050         SPI2_IRQHandler
-  460 00000050         USART1_IRQHandler
-  461 00000050         USART2_IRQHandler
-  462 00000050         USART3_IRQHandler
-  463 00000050         EXTI15_10_IRQHandler
-  464 00000050         RTC_Alarm_IRQHandler
-  465 00000050         DFSDM3_IRQHandler
-  466 00000050         TIM8_BRK_IRQHandler
-  467 00000050         TIM8_UP_IRQHandler
-  468 00000050         TIM8_TRG_COM_IRQHandler
-  469 00000050         TIM8_CC_IRQHandler
-  470 00000050         ADC3_IRQHandler
-  471 00000050         FMC_IRQHandler
-  472 00000050         SDMMC1_IRQHandler
-  473 00000050         TIM5_IRQHandler
-  474 00000050         SPI3_IRQHandler
-  475 00000050         UART4_IRQHandler
-  476 00000050         UART5_IRQHandler
-  477 00000050         TIM6_DAC_IRQHandler
-  478 00000050         TIM7_IRQHandler
-  479 00000050         DMA2_Channel1_IRQHandler
-  480 00000050         DMA2_Channel2_IRQHandler
-  481 00000050         DMA2_Channel3_IRQHandler
-  482 00000050         DMA2_Channel4_IRQHandler
-  483 00000050         DMA2_Channel5_IRQHandler
-  484 00000050         DFSDM0_IRQHandler
-  485 00000050         DFSDM1_IRQHandler
-  486 00000050         DFSDM2_IRQHandler
-  487 00000050         COMP_IRQHandler
-  488 00000050         LPTIM1_IRQHandler
-  489 00000050         LPTIM2_IRQHandler
-  490 00000050         OTG_FS_IRQHandler
-  491 00000050         DMA2_Channel6_IRQHandler
-  492 00000050         DMA2_Channel7_IRQHandler
-  493 00000050         LPUART1_IRQHandler
-  494 00000050         QUADSPI_IRQHandler
-  495 00000050         I2C3_EV_IRQHandler
-  496 00000050         I2C3_ER_IRQHandler
-  497 00000050         SAI1_IRQHandler
-  498 00000050         SAI2_IRQHandler
-  499 00000050         SWPMI1_IRQHandler
-  500 00000050         TSC_IRQHandler
-  501 00000050         LCD_IRQHandler
-  502 00000050         RNG_IRQHandler
-  503 00000050         FPU_IRQHandler
-  504 00000050         
+  445 0000004E         TIM1_CC_IRQHandler
+  446 0000004E         TIM2_IRQHandler
+  447 0000004E         TIM3_IRQHandler
+  448 0000004E         TIM4_IRQHandler
+  449 0000004E         I2C1_EV_IRQHandler
+  450 0000004E         I2C1_ER_IRQHandler
+  451 0000004E         I2C2_EV_IRQHandler
+  452 0000004E         I2C2_ER_IRQHandler
+  453 0000004E         SPI1_IRQHandler
+  454 0000004E         SPI2_IRQHandler
+  455 0000004E         USART1_IRQHandler
+  456 0000004E         USART2_IRQHandler
+  457 0000004E         USART3_IRQHandler
+  458 0000004E         EXTI15_10_IRQHandler
+  459 0000004E         RTC_Alarm_IRQHandler
+  460 0000004E         DFSDM3_IRQHandler
+  461 0000004E         TIM8_BRK_IRQHandler
+  462 0000004E         TIM8_UP_IRQHandler
+  463 0000004E         TIM8_TRG_COM_IRQHandler
+  464 0000004E         TIM8_CC_IRQHandler
+  465 0000004E         ADC3_IRQHandler
+  466 0000004E         FMC_IRQHandler
+  467 0000004E         SDMMC1_IRQHandler
+  468 0000004E         TIM5_IRQHandler
+  469 0000004E         SPI3_IRQHandler
+  470 0000004E         UART4_IRQHandler
+  471 0000004E         UART5_IRQHandler
+  472 0000004E         TIM6_DAC_IRQHandler
+  473 0000004E         TIM7_IRQHandler
+  474 0000004E         DMA2_Channel1_IRQHandler
+  475 0000004E         DMA2_Channel2_IRQHandler
+  476 0000004E         DMA2_Channel3_IRQHandler
+  477 0000004E         DMA2_Channel4_IRQHandler
+  478 0000004E         DMA2_Channel5_IRQHandler
+  479 0000004E         DFSDM0_IRQHandler
+  480 0000004E         DFSDM1_IRQHandler
+  481 0000004E         DFSDM2_IRQHandler
+  482 0000004E         COMP_IRQHandler
+  483 0000004E         LPTIM1_IRQHandler
+  484 0000004E         LPTIM2_IRQHandler
+  485 0000004E         OTG_FS_IRQHandler
+  486 0000004E         DMA2_Channel6_IRQHandler
+  487 0000004E         DMA2_Channel7_IRQHandler
+  488 0000004E         LPUART1_IRQHandler
+  489 0000004E         QUADSPI_IRQHandler
+  490 0000004E         I2C3_EV_IRQHandler
+  491 0000004E         I2C3_ER_IRQHandler
+  492 0000004E         SAI1_IRQHandler
+  493 0000004E         SAI2_IRQHandler
+  494 0000004E         SWPMI1_IRQHandler
+  495 0000004E         TSC_IRQHandler
+  496 0000004E         LCD_IRQHandler
+  497 0000004E         RNG_IRQHandler
+  498 0000004E         FPU_IRQHandler
+  499 0000004E         
+  500 0000004E E7FE            B                .
+  501 00000050         
+  502 00000050                 ENDP
+  503 00000050         
 
 
 
 ARM Macro Assembler    Page 14 
 
 
-  505 00000050 E7FE            B                .
-  506 00000052         
-  507 00000052                 ENDP
-  508 00000052         
-  509 00000052 00 00           ALIGN
-  510 00000054         
-  511 00000054         ;*******************************************************
+  504 00000050                 ALIGN
+  505 00000050         
+  506 00000050         ;*******************************************************
                        ************************
-  512 00000054         ; User Stack and Heap initialization
-  513 00000054         ;*******************************************************
+  507 00000050         ; User Stack and Heap initialization
+  508 00000050         ;*******************************************************
                        ************************
-  514 00000054                 IF               :DEF:__MICROLIB
-  521 00000054         
-  522 00000054                 IMPORT           __use_two_region_memory
-  523 00000054                 EXPORT           __user_initial_stackheap
-  524 00000054         
-  525 00000054         __user_initial_stackheap
-  526 00000054         
-  527 00000054 4809            LDR              R0, =  Heap_Mem
-  528 00000056 490A            LDR              R1, =(Stack_Mem + Stack_Size)
-  529 00000058 4A0A            LDR              R2, = (Heap_Mem +  Heap_Size)
-  530 0000005A 4B0B            LDR              R3, = Stack_Mem
-  531 0000005C 4770            BX               LR
-  532 0000005E         
-  533 0000005E 00 00           ALIGN
-  534 00000060         
-  535 00000060                 ENDIF
-  536 00000060         
-  537 00000060                 END
-              00000000 
+  509 00000050                 IF               :DEF:__MICROLIB
+  516 00000050         
+  517 00000050                 IMPORT           __use_two_region_memory
+  518 00000050                 EXPORT           __user_initial_stackheap
+  519 00000050         
+  520 00000050         __user_initial_stackheap
+  521 00000050         
+  522 00000050 4808            LDR              R0, =  Heap_Mem
+  523 00000052 4909            LDR              R1, =(Stack_Mem + Stack_Size)
+  524 00000054 4A09            LDR              R2, = (Heap_Mem +  Heap_Size)
+  525 00000056 4B0A            LDR              R3, = Stack_Mem
+  526 00000058 4770            BX               LR
+  527 0000005A         
+  528 0000005A 00 00           ALIGN
+  529 0000005C         
+  530 0000005C                 ENDIF
+  531 0000005C         
+  532 0000005C                 END
               00000000 
               00000000 
               00000000 
@@ -886,8 +881,8 @@ ARM Macro Assembler    Page 14
               E000ED88 
               00000000 
               00000000 
-              00000400 
-              00000200 
+              00001000 
+              00000500 
               00000000 
 Command Line: --debug --xref --diag_suppress=9931,A1950W --cpu=Cortex-M4.fp.sp 
 --depend=.\objects\startup_stm32l476xx.d -o.\objects\startup_stm32l476xx.o -I.\
@@ -916,10 +911,10 @@ Symbol: Stack_Mem
    Definitions
       At line 111 in file startup_stm32l476xx.s
    Uses
-      At line 528 in file startup_stm32l476xx.s
-      At line 530 in file startup_stm32l476xx.s
+      At line 523 in file startup_stm32l476xx.s
+      At line 525 in file startup_stm32l476xx.s
 
-__initial_sp 00000400
+__initial_sp 00001000
 
 Symbol: __initial_sp
    Definitions
@@ -948,8 +943,8 @@ Symbol: Heap_Mem
    Definitions
       At line 123 in file startup_stm32l476xx.s
    Uses
-      At line 527 in file startup_stm32l476xx.s
-      At line 529 in file startup_stm32l476xx.s
+      At line 522 in file startup_stm32l476xx.s
+      At line 524 in file startup_stm32l476xx.s
 
 __heap_base 00000000
 
@@ -959,7 +954,7 @@ Symbol: __heap_base
    Uses
       None
 Comment: __heap_base unused
-__heap_limit 00000200
+__heap_limit 00000500
 
 Symbol: __heap_limit
    Definitions
@@ -1015,56 +1010,56 @@ Symbol: .text
    Uses
       None
 Comment: .text unused
-ADC1_2_IRQHandler 00000050
+ADC1_2_IRQHandler 0000004E
 
 Symbol: ADC1_2_IRQHandler
    Definitions
-      At line 441 in file startup_stm32l476xx.s
+      At line 436 in file startup_stm32l476xx.s
    Uses
       At line 172 in file startup_stm32l476xx.s
-      At line 359 in file startup_stm32l476xx.s
+      At line 354 in file startup_stm32l476xx.s
 
-ADC3_IRQHandler 00000050
+ADC3_IRQHandler 0000004E
 
 Symbol: ADC3_IRQHandler
    Definitions
-      At line 470 in file startup_stm32l476xx.s
+      At line 465 in file startup_stm32l476xx.s
    Uses
       At line 201 in file startup_stm32l476xx.s
-      At line 388 in file startup_stm32l476xx.s
+      At line 383 in file startup_stm32l476xx.s
 
-BusFault_Handler 00000044
+BusFault_Handler 00000042
 
 Symbol: BusFault_Handler
    Definitions
-      At line 312 in file startup_stm32l476xx.s
+      At line 307 in file startup_stm32l476xx.s
    Uses
       At line 141 in file startup_stm32l476xx.s
-      At line 313 in file startup_stm32l476xx.s
+      At line 308 in file startup_stm32l476xx.s
 
-CAN1_RX0_IRQHandler 00000050
+CAN1_RX0_IRQHandler 0000004E
 
 Symbol: CAN1_RX0_IRQHandler
    Definitions
-      At line 443 in file startup_stm32l476xx.s
+      At line 438 in file startup_stm32l476xx.s
    Uses
       At line 174 in file startup_stm32l476xx.s
-      At line 361 in file startup_stm32l476xx.s
+      At line 356 in file startup_stm32l476xx.s
 
-CAN1_RX1_IRQHandler 00000050
+CAN1_RX1_IRQHandler 0000004E
 
 Symbol: CAN1_RX1_IRQHandler
    Definitions
-      At line 444 in file startup_stm32l476xx.s
+      At line 439 in file startup_stm32l476xx.s
    Uses
       At line 175 in file startup_stm32l476xx.s
-      At line 362 in file startup_stm32l476xx.s
+      At line 357 in file startup_stm32l476xx.s
 
-CAN1_SCE_IRQHandler 00000050
+CAN1_SCE_IRQHandler 0000004E
 
 Symbol: CAN1_SCE_IRQHandler
    Definitions
-      At line 445 in file startup_stm32l476xx.s
+      At line 440 in file startup_stm32l476xx.s
    Uses
 
 
@@ -1073,62 +1068,62 @@ ARM Macro Assembler    Page 2 Alphabetic symbol ordering
 Relocatable symbols
 
       At line 176 in file startup_stm32l476xx.s
-      At line 363 in file startup_stm32l476xx.s
+      At line 358 in file startup_stm32l476xx.s
 
-CAN1_TX_IRQHandler 00000050
+CAN1_TX_IRQHandler 0000004E
 
 Symbol: CAN1_TX_IRQHandler
    Definitions
-      At line 442 in file startup_stm32l476xx.s
+      At line 437 in file startup_stm32l476xx.s
    Uses
       At line 173 in file startup_stm32l476xx.s
-      At line 360 in file startup_stm32l476xx.s
+      At line 355 in file startup_stm32l476xx.s
 
-COMP_IRQHandler 00000050
+COMP_IRQHandler 0000004E
 
 Symbol: COMP_IRQHandler
    Definitions
-      At line 487 in file startup_stm32l476xx.s
+      At line 482 in file startup_stm32l476xx.s
    Uses
       At line 218 in file startup_stm32l476xx.s
-      At line 405 in file startup_stm32l476xx.s
+      At line 400 in file startup_stm32l476xx.s
 
-Copy_RW_Segment 00000006
+Copy_RW 00000006
 
-Symbol: Copy_RW_Segment
+Symbol: Copy_RW
    Definitions
-      At line 261 in file startup_stm32l476xx.s
+      At line 259 in file startup_stm32l476xx.s
    Uses
-      At line 265 in file startup_stm32l476xx.s
-Comment: Copy_RW_Segment used once
-DFSDM0_IRQHandler 00000050
+      At line 262 in file startup_stm32l476xx.s
+Comment: Copy_RW used once
+DFSDM0_IRQHandler 0000004E
 
 Symbol: DFSDM0_IRQHandler
    Definitions
-      At line 484 in file startup_stm32l476xx.s
+      At line 479 in file startup_stm32l476xx.s
    Uses
       At line 215 in file startup_stm32l476xx.s
-      At line 402 in file startup_stm32l476xx.s
+      At line 397 in file startup_stm32l476xx.s
 
-DFSDM1_IRQHandler 00000050
+DFSDM1_IRQHandler 0000004E
 
 Symbol: DFSDM1_IRQHandler
    Definitions
-      At line 485 in file startup_stm32l476xx.s
+      At line 480 in file startup_stm32l476xx.s
    Uses
       At line 216 in file startup_stm32l476xx.s
-      At line 403 in file startup_stm32l476xx.s
+      At line 398 in file startup_stm32l476xx.s
 
-DFSDM2_IRQHandler 00000050
+DFSDM2_IRQHandler 0000004E
 
 Symbol: DFSDM2_IRQHandler
    Definitions
-      At line 486 in file startup_stm32l476xx.s
+      At line 481 in file startup_stm32l476xx.s
    Uses
       At line 217 in file startup_stm32l476xx.s
-      At line 404 in file startup_stm32l476xx.s
+      At line 399 in file startup_stm32l476xx.s
 
-DFSDM3_IRQHandler 00000050
+DFSDM3_IRQHandler 0000004E
 
 Symbol: DFSDM3_IRQHandler
 
@@ -1138,64 +1133,64 @@ ARM Macro Assembler    Page 3 Alphabetic symbol ordering
 Relocatable symbols
 
    Definitions
-      At line 465 in file startup_stm32l476xx.s
+      At line 460 in file startup_stm32l476xx.s
    Uses
       At line 196 in file startup_stm32l476xx.s
-      At line 383 in file startup_stm32l476xx.s
+      At line 378 in file startup_stm32l476xx.s
 
-DMA1_Channel1_IRQHandler 00000050
+DMA1_Channel1_IRQHandler 0000004E
 
 Symbol: DMA1_Channel1_IRQHandler
    Definitions
-      At line 434 in file startup_stm32l476xx.s
+      At line 429 in file startup_stm32l476xx.s
    Uses
       At line 165 in file startup_stm32l476xx.s
-      At line 352 in file startup_stm32l476xx.s
+      At line 347 in file startup_stm32l476xx.s
 
-DMA1_Channel2_IRQHandler 00000050
+DMA1_Channel2_IRQHandler 0000004E
 
 Symbol: DMA1_Channel2_IRQHandler
    Definitions
-      At line 435 in file startup_stm32l476xx.s
+      At line 430 in file startup_stm32l476xx.s
    Uses
       At line 166 in file startup_stm32l476xx.s
-      At line 353 in file startup_stm32l476xx.s
+      At line 348 in file startup_stm32l476xx.s
 
-DMA1_Channel3_IRQHandler 00000050
+DMA1_Channel3_IRQHandler 0000004E
 
 Symbol: DMA1_Channel3_IRQHandler
    Definitions
-      At line 436 in file startup_stm32l476xx.s
+      At line 431 in file startup_stm32l476xx.s
    Uses
       At line 167 in file startup_stm32l476xx.s
-      At line 354 in file startup_stm32l476xx.s
+      At line 349 in file startup_stm32l476xx.s
 
-DMA1_Channel4_IRQHandler 00000050
+DMA1_Channel4_IRQHandler 0000004E
 
 Symbol: DMA1_Channel4_IRQHandler
    Definitions
-      At line 437 in file startup_stm32l476xx.s
+      At line 432 in file startup_stm32l476xx.s
    Uses
       At line 168 in file startup_stm32l476xx.s
-      At line 355 in file startup_stm32l476xx.s
+      At line 350 in file startup_stm32l476xx.s
 
-DMA1_Channel5_IRQHandler 00000050
+DMA1_Channel5_IRQHandler 0000004E
 
 Symbol: DMA1_Channel5_IRQHandler
    Definitions
-      At line 438 in file startup_stm32l476xx.s
+      At line 433 in file startup_stm32l476xx.s
    Uses
       At line 169 in file startup_stm32l476xx.s
-      At line 356 in file startup_stm32l476xx.s
+      At line 351 in file startup_stm32l476xx.s
 
-DMA1_Channel6_IRQHandler 00000050
+DMA1_Channel6_IRQHandler 0000004E
 
 Symbol: DMA1_Channel6_IRQHandler
    Definitions
-      At line 439 in file startup_stm32l476xx.s
+      At line 434 in file startup_stm32l476xx.s
    Uses
       At line 170 in file startup_stm32l476xx.s
-      At line 357 in file startup_stm32l476xx.s
+      At line 352 in file startup_stm32l476xx.s
 
 
 
@@ -1203,61 +1198,61 @@ ARM Macro Assembler    Page 4 Alphabetic symbol ordering
 Relocatable symbols
 
 
-DMA1_Channel7_IRQHandler 00000050
+DMA1_Channel7_IRQHandler 0000004E
 
 Symbol: DMA1_Channel7_IRQHandler
    Definitions
-      At line 440 in file startup_stm32l476xx.s
+      At line 435 in file startup_stm32l476xx.s
    Uses
       At line 171 in file startup_stm32l476xx.s
-      At line 358 in file startup_stm32l476xx.s
+      At line 353 in file startup_stm32l476xx.s
 
-DMA2_Channel1_IRQHandler 00000050
+DMA2_Channel1_IRQHandler 0000004E
 
 Symbol: DMA2_Channel1_IRQHandler
    Definitions
-      At line 479 in file startup_stm32l476xx.s
+      At line 474 in file startup_stm32l476xx.s
    Uses
       At line 210 in file startup_stm32l476xx.s
-      At line 397 in file startup_stm32l476xx.s
+      At line 392 in file startup_stm32l476xx.s
 
-DMA2_Channel2_IRQHandler 00000050
+DMA2_Channel2_IRQHandler 0000004E
 
 Symbol: DMA2_Channel2_IRQHandler
    Definitions
-      At line 480 in file startup_stm32l476xx.s
+      At line 475 in file startup_stm32l476xx.s
    Uses
       At line 211 in file startup_stm32l476xx.s
-      At line 398 in file startup_stm32l476xx.s
+      At line 393 in file startup_stm32l476xx.s
 
-DMA2_Channel3_IRQHandler 00000050
+DMA2_Channel3_IRQHandler 0000004E
 
 Symbol: DMA2_Channel3_IRQHandler
    Definitions
-      At line 481 in file startup_stm32l476xx.s
+      At line 476 in file startup_stm32l476xx.s
    Uses
       At line 212 in file startup_stm32l476xx.s
-      At line 399 in file startup_stm32l476xx.s
+      At line 394 in file startup_stm32l476xx.s
 
-DMA2_Channel4_IRQHandler 00000050
+DMA2_Channel4_IRQHandler 0000004E
 
 Symbol: DMA2_Channel4_IRQHandler
    Definitions
-      At line 482 in file startup_stm32l476xx.s
+      At line 477 in file startup_stm32l476xx.s
    Uses
       At line 213 in file startup_stm32l476xx.s
-      At line 400 in file startup_stm32l476xx.s
+      At line 395 in file startup_stm32l476xx.s
 
-DMA2_Channel5_IRQHandler 00000050
+DMA2_Channel5_IRQHandler 0000004E
 
 Symbol: DMA2_Channel5_IRQHandler
    Definitions
-      At line 483 in file startup_stm32l476xx.s
+      At line 478 in file startup_stm32l476xx.s
    Uses
       At line 214 in file startup_stm32l476xx.s
-      At line 401 in file startup_stm32l476xx.s
+      At line 396 in file startup_stm32l476xx.s
 
-DMA2_Channel6_IRQHandler 00000050
+DMA2_Channel6_IRQHandler 0000004E
 
 Symbol: DMA2_Channel6_IRQHandler
    Definitions
@@ -1267,65 +1262,65 @@ Symbol: DMA2_Channel6_IRQHandler
 ARM Macro Assembler    Page 5 Alphabetic symbol ordering
 Relocatable symbols
 
-      At line 491 in file startup_stm32l476xx.s
+      At line 486 in file startup_stm32l476xx.s
    Uses
       At line 222 in file startup_stm32l476xx.s
-      At line 409 in file startup_stm32l476xx.s
+      At line 404 in file startup_stm32l476xx.s
 
-DMA2_Channel7_IRQHandler 00000050
+DMA2_Channel7_IRQHandler 0000004E
 
 Symbol: DMA2_Channel7_IRQHandler
    Definitions
-      At line 492 in file startup_stm32l476xx.s
+      At line 487 in file startup_stm32l476xx.s
    Uses
       At line 223 in file startup_stm32l476xx.s
-      At line 410 in file startup_stm32l476xx.s
+      At line 405 in file startup_stm32l476xx.s
 
-DebugMon_Handler 0000004A
+DebugMon_Handler 00000048
 
 Symbol: DebugMon_Handler
    Definitions
-      At line 326 in file startup_stm32l476xx.s
+      At line 321 in file startup_stm32l476xx.s
    Uses
       At line 148 in file startup_stm32l476xx.s
-      At line 327 in file startup_stm32l476xx.s
+      At line 322 in file startup_stm32l476xx.s
 
-Default_Handler 00000050
+Default_Handler 0000004E
 
 Symbol: Default_Handler
    Definitions
-      At line 339 in file startup_stm32l476xx.s
+      At line 334 in file startup_stm32l476xx.s
    Uses
       None
 Comment: Default_Handler unused
-EXTI0_IRQHandler 00000050
+EXTI0_IRQHandler 0000004E
 
 Symbol: EXTI0_IRQHandler
    Definitions
-      At line 429 in file startup_stm32l476xx.s
+      At line 424 in file startup_stm32l476xx.s
    Uses
       At line 160 in file startup_stm32l476xx.s
-      At line 347 in file startup_stm32l476xx.s
+      At line 342 in file startup_stm32l476xx.s
 
-EXTI15_10_IRQHandler 00000050
+EXTI15_10_IRQHandler 0000004E
 
 Symbol: EXTI15_10_IRQHandler
    Definitions
-      At line 463 in file startup_stm32l476xx.s
+      At line 458 in file startup_stm32l476xx.s
    Uses
       At line 194 in file startup_stm32l476xx.s
-      At line 381 in file startup_stm32l476xx.s
+      At line 376 in file startup_stm32l476xx.s
 
-EXTI1_IRQHandler 00000050
+EXTI1_IRQHandler 0000004E
 
 Symbol: EXTI1_IRQHandler
    Definitions
-      At line 430 in file startup_stm32l476xx.s
+      At line 425 in file startup_stm32l476xx.s
    Uses
       At line 161 in file startup_stm32l476xx.s
-      At line 348 in file startup_stm32l476xx.s
+      At line 343 in file startup_stm32l476xx.s
 
-EXTI2_IRQHandler 00000050
+EXTI2_IRQHandler 0000004E
 
 
 
@@ -1335,61 +1330,61 @@ Relocatable symbols
 
 Symbol: EXTI2_IRQHandler
    Definitions
-      At line 431 in file startup_stm32l476xx.s
+      At line 426 in file startup_stm32l476xx.s
    Uses
       At line 162 in file startup_stm32l476xx.s
-      At line 349 in file startup_stm32l476xx.s
+      At line 344 in file startup_stm32l476xx.s
 
-EXTI3_IRQHandler 00000050
+EXTI3_IRQHandler 0000004E
 
 Symbol: EXTI3_IRQHandler
    Definitions
-      At line 432 in file startup_stm32l476xx.s
+      At line 427 in file startup_stm32l476xx.s
    Uses
       At line 163 in file startup_stm32l476xx.s
-      At line 350 in file startup_stm32l476xx.s
+      At line 345 in file startup_stm32l476xx.s
 
-EXTI4_IRQHandler 00000050
+EXTI4_IRQHandler 0000004E
 
 Symbol: EXTI4_IRQHandler
    Definitions
-      At line 433 in file startup_stm32l476xx.s
+      At line 428 in file startup_stm32l476xx.s
    Uses
       At line 164 in file startup_stm32l476xx.s
-      At line 351 in file startup_stm32l476xx.s
+      At line 346 in file startup_stm32l476xx.s
 
-EXTI9_5_IRQHandler 00000050
+EXTI9_5_IRQHandler 0000004E
 
 Symbol: EXTI9_5_IRQHandler
    Definitions
-      At line 446 in file startup_stm32l476xx.s
+      At line 441 in file startup_stm32l476xx.s
    Uses
       At line 177 in file startup_stm32l476xx.s
-      At line 364 in file startup_stm32l476xx.s
+      At line 359 in file startup_stm32l476xx.s
 
-FLASH_IRQHandler 00000050
+FLASH_IRQHandler 0000004E
 
 Symbol: FLASH_IRQHandler
    Definitions
-      At line 427 in file startup_stm32l476xx.s
+      At line 422 in file startup_stm32l476xx.s
    Uses
       At line 158 in file startup_stm32l476xx.s
-      At line 345 in file startup_stm32l476xx.s
+      At line 340 in file startup_stm32l476xx.s
 
-FMC_IRQHandler 00000050
+FMC_IRQHandler 0000004E
 
 Symbol: FMC_IRQHandler
    Definitions
-      At line 471 in file startup_stm32l476xx.s
+      At line 466 in file startup_stm32l476xx.s
    Uses
       At line 202 in file startup_stm32l476xx.s
-      At line 389 in file startup_stm32l476xx.s
+      At line 384 in file startup_stm32l476xx.s
 
-FPU_IRQHandler 00000050
+FPU_IRQHandler 0000004E
 
 Symbol: FPU_IRQHandler
    Definitions
-      At line 503 in file startup_stm32l476xx.s
+      At line 498 in file startup_stm32l476xx.s
    Uses
 
 
@@ -1398,63 +1393,63 @@ ARM Macro Assembler    Page 7 Alphabetic symbol ordering
 Relocatable symbols
 
       At line 235 in file startup_stm32l476xx.s
-      At line 421 in file startup_stm32l476xx.s
+      At line 416 in file startup_stm32l476xx.s
 
-HardFault_Handler 00000040
+HardFault_Handler 0000003E
 
 Symbol: HardFault_Handler
    Definitions
-      At line 302 in file startup_stm32l476xx.s
+      At line 297 in file startup_stm32l476xx.s
    Uses
       At line 139 in file startup_stm32l476xx.s
-      At line 303 in file startup_stm32l476xx.s
+      At line 298 in file startup_stm32l476xx.s
 
-I2C1_ER_IRQHandler 00000050
+I2C1_ER_IRQHandler 0000004E
 
 Symbol: I2C1_ER_IRQHandler
    Definitions
-      At line 455 in file startup_stm32l476xx.s
+      At line 450 in file startup_stm32l476xx.s
    Uses
       At line 186 in file startup_stm32l476xx.s
-      At line 373 in file startup_stm32l476xx.s
+      At line 368 in file startup_stm32l476xx.s
 
-I2C1_EV_IRQHandler 00000050
+I2C1_EV_IRQHandler 0000004E
 
 Symbol: I2C1_EV_IRQHandler
    Definitions
-      At line 454 in file startup_stm32l476xx.s
+      At line 449 in file startup_stm32l476xx.s
    Uses
       At line 185 in file startup_stm32l476xx.s
-      At line 372 in file startup_stm32l476xx.s
+      At line 367 in file startup_stm32l476xx.s
 
-I2C2_ER_IRQHandler 00000050
+I2C2_ER_IRQHandler 0000004E
 
 Symbol: I2C2_ER_IRQHandler
    Definitions
-      At line 457 in file startup_stm32l476xx.s
+      At line 452 in file startup_stm32l476xx.s
    Uses
       At line 188 in file startup_stm32l476xx.s
-      At line 375 in file startup_stm32l476xx.s
+      At line 370 in file startup_stm32l476xx.s
 
-I2C2_EV_IRQHandler 00000050
+I2C2_EV_IRQHandler 0000004E
 
 Symbol: I2C2_EV_IRQHandler
    Definitions
-      At line 456 in file startup_stm32l476xx.s
+      At line 451 in file startup_stm32l476xx.s
    Uses
       At line 187 in file startup_stm32l476xx.s
-      At line 374 in file startup_stm32l476xx.s
+      At line 369 in file startup_stm32l476xx.s
 
-I2C3_ER_IRQHandler 00000050
+I2C3_ER_IRQHandler 0000004E
 
 Symbol: I2C3_ER_IRQHandler
    Definitions
-      At line 496 in file startup_stm32l476xx.s
+      At line 491 in file startup_stm32l476xx.s
    Uses
       At line 227 in file startup_stm32l476xx.s
-      At line 414 in file startup_stm32l476xx.s
+      At line 409 in file startup_stm32l476xx.s
 
-I2C3_EV_IRQHandler 00000050
+I2C3_EV_IRQHandler 0000004E
 
 
 
@@ -1464,63 +1459,63 @@ Relocatable symbols
 
 Symbol: I2C3_EV_IRQHandler
    Definitions
-      At line 495 in file startup_stm32l476xx.s
+      At line 490 in file startup_stm32l476xx.s
    Uses
       At line 226 in file startup_stm32l476xx.s
-      At line 413 in file startup_stm32l476xx.s
+      At line 408 in file startup_stm32l476xx.s
 
-Init_ZI_Segment 0000001C
+Initialize_ZI 0000001A
 
-Symbol: Init_ZI_Segment
+Symbol: Initialize_ZI
    Definitions
-      At line 271 in file startup_stm32l476xx.s
+      At line 267 in file startup_stm32l476xx.s
    Uses
-      At line 274 in file startup_stm32l476xx.s
-Comment: Init_ZI_Segment used once
-LCD_IRQHandler 00000050
+      At line 269 in file startup_stm32l476xx.s
+Comment: Initialize_ZI used once
+LCD_IRQHandler 0000004E
 
 Symbol: LCD_IRQHandler
    Definitions
-      At line 501 in file startup_stm32l476xx.s
+      At line 496 in file startup_stm32l476xx.s
    Uses
       At line 232 in file startup_stm32l476xx.s
-      At line 419 in file startup_stm32l476xx.s
+      At line 414 in file startup_stm32l476xx.s
 
-LPTIM1_IRQHandler 00000050
+LPTIM1_IRQHandler 0000004E
 
 Symbol: LPTIM1_IRQHandler
    Definitions
-      At line 488 in file startup_stm32l476xx.s
+      At line 483 in file startup_stm32l476xx.s
    Uses
       At line 219 in file startup_stm32l476xx.s
-      At line 406 in file startup_stm32l476xx.s
+      At line 401 in file startup_stm32l476xx.s
 
-LPTIM2_IRQHandler 00000050
+LPTIM2_IRQHandler 0000004E
 
 Symbol: LPTIM2_IRQHandler
    Definitions
-      At line 489 in file startup_stm32l476xx.s
+      At line 484 in file startup_stm32l476xx.s
    Uses
       At line 220 in file startup_stm32l476xx.s
-      At line 407 in file startup_stm32l476xx.s
+      At line 402 in file startup_stm32l476xx.s
 
-LPUART1_IRQHandler 00000050
+LPUART1_IRQHandler 0000004E
 
 Symbol: LPUART1_IRQHandler
    Definitions
-      At line 493 in file startup_stm32l476xx.s
+      At line 488 in file startup_stm32l476xx.s
    Uses
       At line 224 in file startup_stm32l476xx.s
-      At line 411 in file startup_stm32l476xx.s
+      At line 406 in file startup_stm32l476xx.s
 
-MemManage_Handler 00000042
+MemManage_Handler 00000040
 
 Symbol: MemManage_Handler
    Definitions
-      At line 307 in file startup_stm32l476xx.s
+      At line 302 in file startup_stm32l476xx.s
    Uses
       At line 140 in file startup_stm32l476xx.s
-      At line 308 in file startup_stm32l476xx.s
+      At line 303 in file startup_stm32l476xx.s
 
 
 
@@ -1528,61 +1523,61 @@ ARM Macro Assembler    Page 9 Alphabetic symbol ordering
 Relocatable symbols
 
 
-NMI_Handler 0000003E
+NMI_Handler 0000003C
 
 Symbol: NMI_Handler
    Definitions
-      At line 297 in file startup_stm32l476xx.s
+      At line 292 in file startup_stm32l476xx.s
    Uses
       At line 138 in file startup_stm32l476xx.s
-      At line 298 in file startup_stm32l476xx.s
+      At line 293 in file startup_stm32l476xx.s
 
-OTG_FS_IRQHandler 00000050
+OTG_FS_IRQHandler 0000004E
 
 Symbol: OTG_FS_IRQHandler
    Definitions
-      At line 490 in file startup_stm32l476xx.s
+      At line 485 in file startup_stm32l476xx.s
    Uses
       At line 221 in file startup_stm32l476xx.s
-      At line 408 in file startup_stm32l476xx.s
+      At line 403 in file startup_stm32l476xx.s
 
-PVD_PVM_IRQHandler 00000050
+PVD_PVM_IRQHandler 0000004E
 
 Symbol: PVD_PVM_IRQHandler
    Definitions
-      At line 424 in file startup_stm32l476xx.s
+      At line 419 in file startup_stm32l476xx.s
    Uses
       At line 155 in file startup_stm32l476xx.s
-      At line 342 in file startup_stm32l476xx.s
+      At line 337 in file startup_stm32l476xx.s
 
-PendSV_Handler 0000004C
+PendSV_Handler 0000004A
 
 Symbol: PendSV_Handler
    Definitions
-      At line 330 in file startup_stm32l476xx.s
+      At line 325 in file startup_stm32l476xx.s
    Uses
       At line 150 in file startup_stm32l476xx.s
-      At line 331 in file startup_stm32l476xx.s
+      At line 326 in file startup_stm32l476xx.s
 
-QUADSPI_IRQHandler 00000050
+QUADSPI_IRQHandler 0000004E
 
 Symbol: QUADSPI_IRQHandler
    Definitions
-      At line 494 in file startup_stm32l476xx.s
+      At line 489 in file startup_stm32l476xx.s
    Uses
       At line 225 in file startup_stm32l476xx.s
-      At line 412 in file startup_stm32l476xx.s
+      At line 407 in file startup_stm32l476xx.s
 
-RCC_IRQHandler 00000050
+RCC_IRQHandler 0000004E
 
 Symbol: RCC_IRQHandler
    Definitions
-      At line 428 in file startup_stm32l476xx.s
+      At line 423 in file startup_stm32l476xx.s
    Uses
       At line 159 in file startup_stm32l476xx.s
-      At line 346 in file startup_stm32l476xx.s
+      At line 341 in file startup_stm32l476xx.s
 
-RNG_IRQHandler 00000050
+RNG_IRQHandler 0000004E
 
 Symbol: RNG_IRQHandler
    Definitions
@@ -1592,28 +1587,28 @@ Symbol: RNG_IRQHandler
 ARM Macro Assembler    Page 10 Alphabetic symbol ordering
 Relocatable symbols
 
-      At line 502 in file startup_stm32l476xx.s
+      At line 497 in file startup_stm32l476xx.s
    Uses
       At line 234 in file startup_stm32l476xx.s
-      At line 420 in file startup_stm32l476xx.s
+      At line 415 in file startup_stm32l476xx.s
 
-RTC_Alarm_IRQHandler 00000050
+RTC_Alarm_IRQHandler 0000004E
 
 Symbol: RTC_Alarm_IRQHandler
    Definitions
-      At line 464 in file startup_stm32l476xx.s
+      At line 459 in file startup_stm32l476xx.s
    Uses
       At line 195 in file startup_stm32l476xx.s
-      At line 382 in file startup_stm32l476xx.s
+      At line 377 in file startup_stm32l476xx.s
 
-RTC_WKUP_IRQHandler 00000050
+RTC_WKUP_IRQHandler 0000004E
 
 Symbol: RTC_WKUP_IRQHandler
    Definitions
-      At line 426 in file startup_stm32l476xx.s
+      At line 421 in file startup_stm32l476xx.s
    Uses
       At line 157 in file startup_stm32l476xx.s
-      At line 344 in file startup_stm32l476xx.s
+      At line 339 in file startup_stm32l476xx.s
 
 Reset_Handler 00000000
 
@@ -1624,32 +1619,32 @@ Symbol: Reset_Handler
       At line 137 in file startup_stm32l476xx.s
       At line 245 in file startup_stm32l476xx.s
 
-SAI1_IRQHandler 00000050
+SAI1_IRQHandler 0000004E
 
 Symbol: SAI1_IRQHandler
    Definitions
-      At line 497 in file startup_stm32l476xx.s
+      At line 492 in file startup_stm32l476xx.s
    Uses
       At line 228 in file startup_stm32l476xx.s
-      At line 415 in file startup_stm32l476xx.s
+      At line 410 in file startup_stm32l476xx.s
 
-SAI2_IRQHandler 00000050
+SAI2_IRQHandler 0000004E
 
 Symbol: SAI2_IRQHandler
    Definitions
-      At line 498 in file startup_stm32l476xx.s
+      At line 493 in file startup_stm32l476xx.s
    Uses
       At line 229 in file startup_stm32l476xx.s
-      At line 416 in file startup_stm32l476xx.s
+      At line 411 in file startup_stm32l476xx.s
 
-SDMMC1_IRQHandler 00000050
+SDMMC1_IRQHandler 0000004E
 
 Symbol: SDMMC1_IRQHandler
    Definitions
-      At line 472 in file startup_stm32l476xx.s
+      At line 467 in file startup_stm32l476xx.s
    Uses
       At line 203 in file startup_stm32l476xx.s
-      At line 390 in file startup_stm32l476xx.s
+      At line 385 in file startup_stm32l476xx.s
 
 
 
@@ -1657,65 +1652,65 @@ Symbol: SDMMC1_IRQHandler
 ARM Macro Assembler    Page 11 Alphabetic symbol ordering
 Relocatable symbols
 
-SPI1_IRQHandler 00000050
+SPI1_IRQHandler 0000004E
 
 Symbol: SPI1_IRQHandler
    Definitions
-      At line 458 in file startup_stm32l476xx.s
+      At line 453 in file startup_stm32l476xx.s
    Uses
       At line 189 in file startup_stm32l476xx.s
-      At line 376 in file startup_stm32l476xx.s
+      At line 371 in file startup_stm32l476xx.s
 
-SPI2_IRQHandler 00000050
+SPI2_IRQHandler 0000004E
 
 Symbol: SPI2_IRQHandler
    Definitions
-      At line 459 in file startup_stm32l476xx.s
+      At line 454 in file startup_stm32l476xx.s
    Uses
       At line 190 in file startup_stm32l476xx.s
-      At line 377 in file startup_stm32l476xx.s
+      At line 372 in file startup_stm32l476xx.s
 
-SPI3_IRQHandler 00000050
+SPI3_IRQHandler 0000004E
 
 Symbol: SPI3_IRQHandler
    Definitions
-      At line 474 in file startup_stm32l476xx.s
+      At line 469 in file startup_stm32l476xx.s
    Uses
       At line 205 in file startup_stm32l476xx.s
-      At line 392 in file startup_stm32l476xx.s
+      At line 387 in file startup_stm32l476xx.s
 
-SVC_Handler 00000048
+SVC_Handler 00000046
 
 Symbol: SVC_Handler
    Definitions
-      At line 321 in file startup_stm32l476xx.s
+      At line 316 in file startup_stm32l476xx.s
    Uses
       At line 147 in file startup_stm32l476xx.s
-      At line 322 in file startup_stm32l476xx.s
+      At line 317 in file startup_stm32l476xx.s
 
-SWPMI1_IRQHandler 00000050
+SWPMI1_IRQHandler 0000004E
 
 Symbol: SWPMI1_IRQHandler
    Definitions
-      At line 499 in file startup_stm32l476xx.s
+      At line 494 in file startup_stm32l476xx.s
    Uses
       At line 230 in file startup_stm32l476xx.s
-      At line 417 in file startup_stm32l476xx.s
+      At line 412 in file startup_stm32l476xx.s
 
-SysTick_Handler 0000004E
+SysTick_Handler 0000004C
 
 Symbol: SysTick_Handler
    Definitions
-      At line 334 in file startup_stm32l476xx.s
+      At line 329 in file startup_stm32l476xx.s
    Uses
       At line 151 in file startup_stm32l476xx.s
-      At line 335 in file startup_stm32l476xx.s
+      At line 330 in file startup_stm32l476xx.s
 
-TAMP_STAMP_IRQHandler 00000050
+TAMP_STAMP_IRQHandler 0000004E
 
 Symbol: TAMP_STAMP_IRQHandler
    Definitions
-      At line 425 in file startup_stm32l476xx.s
+      At line 420 in file startup_stm32l476xx.s
 
 
 
@@ -1724,63 +1719,63 @@ Relocatable symbols
 
    Uses
       At line 156 in file startup_stm32l476xx.s
-      At line 343 in file startup_stm32l476xx.s
+      At line 338 in file startup_stm32l476xx.s
 
-TIM1_BRK_TIM15_IRQHandler 00000050
+TIM1_BRK_TIM15_IRQHandler 0000004E
 
 Symbol: TIM1_BRK_TIM15_IRQHandler
    Definitions
-      At line 447 in file startup_stm32l476xx.s
+      At line 442 in file startup_stm32l476xx.s
    Uses
       At line 178 in file startup_stm32l476xx.s
-      At line 365 in file startup_stm32l476xx.s
+      At line 360 in file startup_stm32l476xx.s
 
-TIM1_CC_IRQHandler 00000050
+TIM1_CC_IRQHandler 0000004E
 
 Symbol: TIM1_CC_IRQHandler
    Definitions
-      At line 450 in file startup_stm32l476xx.s
+      At line 445 in file startup_stm32l476xx.s
    Uses
       At line 181 in file startup_stm32l476xx.s
-      At line 368 in file startup_stm32l476xx.s
+      At line 363 in file startup_stm32l476xx.s
 
-TIM1_TRG_COM_TIM17_IRQHandler 00000050
+TIM1_TRG_COM_TIM17_IRQHandler 0000004E
 
 Symbol: TIM1_TRG_COM_TIM17_IRQHandler
    Definitions
-      At line 449 in file startup_stm32l476xx.s
+      At line 444 in file startup_stm32l476xx.s
    Uses
       At line 180 in file startup_stm32l476xx.s
-      At line 367 in file startup_stm32l476xx.s
+      At line 362 in file startup_stm32l476xx.s
 
-TIM1_UP_TIM16_IRQHandler 00000050
+TIM1_UP_TIM16_IRQHandler 0000004E
 
 Symbol: TIM1_UP_TIM16_IRQHandler
    Definitions
-      At line 448 in file startup_stm32l476xx.s
+      At line 443 in file startup_stm32l476xx.s
    Uses
       At line 179 in file startup_stm32l476xx.s
-      At line 366 in file startup_stm32l476xx.s
+      At line 361 in file startup_stm32l476xx.s
 
-TIM2_IRQHandler 00000050
+TIM2_IRQHandler 0000004E
 
 Symbol: TIM2_IRQHandler
    Definitions
-      At line 451 in file startup_stm32l476xx.s
+      At line 446 in file startup_stm32l476xx.s
    Uses
       At line 182 in file startup_stm32l476xx.s
-      At line 369 in file startup_stm32l476xx.s
+      At line 364 in file startup_stm32l476xx.s
 
-TIM3_IRQHandler 00000050
+TIM3_IRQHandler 0000004E
 
 Symbol: TIM3_IRQHandler
    Definitions
-      At line 452 in file startup_stm32l476xx.s
+      At line 447 in file startup_stm32l476xx.s
    Uses
       At line 183 in file startup_stm32l476xx.s
-      At line 370 in file startup_stm32l476xx.s
+      At line 365 in file startup_stm32l476xx.s
 
-TIM4_IRQHandler 00000050
+TIM4_IRQHandler 0000004E
 
 
 
@@ -1790,61 +1785,61 @@ Relocatable symbols
 
 Symbol: TIM4_IRQHandler
    Definitions
-      At line 453 in file startup_stm32l476xx.s
+      At line 448 in file startup_stm32l476xx.s
    Uses
       At line 184 in file startup_stm32l476xx.s
-      At line 371 in file startup_stm32l476xx.s
+      At line 366 in file startup_stm32l476xx.s
 
-TIM5_IRQHandler 00000050
+TIM5_IRQHandler 0000004E
 
 Symbol: TIM5_IRQHandler
    Definitions
-      At line 473 in file startup_stm32l476xx.s
+      At line 468 in file startup_stm32l476xx.s
    Uses
       At line 204 in file startup_stm32l476xx.s
-      At line 391 in file startup_stm32l476xx.s
+      At line 386 in file startup_stm32l476xx.s
 
-TIM6_DAC_IRQHandler 00000050
+TIM6_DAC_IRQHandler 0000004E
 
 Symbol: TIM6_DAC_IRQHandler
    Definitions
-      At line 477 in file startup_stm32l476xx.s
+      At line 472 in file startup_stm32l476xx.s
    Uses
       At line 208 in file startup_stm32l476xx.s
-      At line 395 in file startup_stm32l476xx.s
+      At line 390 in file startup_stm32l476xx.s
 
-TIM7_IRQHandler 00000050
+TIM7_IRQHandler 0000004E
 
 Symbol: TIM7_IRQHandler
    Definitions
-      At line 478 in file startup_stm32l476xx.s
+      At line 473 in file startup_stm32l476xx.s
    Uses
       At line 209 in file startup_stm32l476xx.s
-      At line 396 in file startup_stm32l476xx.s
+      At line 391 in file startup_stm32l476xx.s
 
-TIM8_BRK_IRQHandler 00000050
+TIM8_BRK_IRQHandler 0000004E
 
 Symbol: TIM8_BRK_IRQHandler
    Definitions
-      At line 466 in file startup_stm32l476xx.s
+      At line 461 in file startup_stm32l476xx.s
    Uses
       At line 197 in file startup_stm32l476xx.s
-      At line 384 in file startup_stm32l476xx.s
+      At line 379 in file startup_stm32l476xx.s
 
-TIM8_CC_IRQHandler 00000050
+TIM8_CC_IRQHandler 0000004E
 
 Symbol: TIM8_CC_IRQHandler
    Definitions
-      At line 469 in file startup_stm32l476xx.s
+      At line 464 in file startup_stm32l476xx.s
    Uses
       At line 200 in file startup_stm32l476xx.s
-      At line 387 in file startup_stm32l476xx.s
+      At line 382 in file startup_stm32l476xx.s
 
-TIM8_TRG_COM_IRQHandler 00000050
+TIM8_TRG_COM_IRQHandler 0000004E
 
 Symbol: TIM8_TRG_COM_IRQHandler
    Definitions
-      At line 468 in file startup_stm32l476xx.s
+      At line 463 in file startup_stm32l476xx.s
    Uses
 
 
@@ -1853,63 +1848,63 @@ ARM Macro Assembler    Page 14 Alphabetic symbol ordering
 Relocatable symbols
 
       At line 199 in file startup_stm32l476xx.s
-      At line 386 in file startup_stm32l476xx.s
+      At line 381 in file startup_stm32l476xx.s
 
-TIM8_UP_IRQHandler 00000050
+TIM8_UP_IRQHandler 0000004E
 
 Symbol: TIM8_UP_IRQHandler
    Definitions
-      At line 467 in file startup_stm32l476xx.s
+      At line 462 in file startup_stm32l476xx.s
    Uses
       At line 198 in file startup_stm32l476xx.s
-      At line 385 in file startup_stm32l476xx.s
+      At line 380 in file startup_stm32l476xx.s
 
-TSC_IRQHandler 00000050
+TSC_IRQHandler 0000004E
 
 Symbol: TSC_IRQHandler
    Definitions
-      At line 500 in file startup_stm32l476xx.s
+      At line 495 in file startup_stm32l476xx.s
    Uses
       At line 231 in file startup_stm32l476xx.s
-      At line 418 in file startup_stm32l476xx.s
+      At line 413 in file startup_stm32l476xx.s
 
-UART4_IRQHandler 00000050
+UART4_IRQHandler 0000004E
 
 Symbol: UART4_IRQHandler
    Definitions
-      At line 475 in file startup_stm32l476xx.s
+      At line 470 in file startup_stm32l476xx.s
    Uses
       At line 206 in file startup_stm32l476xx.s
-      At line 393 in file startup_stm32l476xx.s
+      At line 388 in file startup_stm32l476xx.s
 
-UART5_IRQHandler 00000050
+UART5_IRQHandler 0000004E
 
 Symbol: UART5_IRQHandler
    Definitions
-      At line 476 in file startup_stm32l476xx.s
+      At line 471 in file startup_stm32l476xx.s
    Uses
       At line 207 in file startup_stm32l476xx.s
-      At line 394 in file startup_stm32l476xx.s
+      At line 389 in file startup_stm32l476xx.s
 
-USART1_IRQHandler 00000050
+USART1_IRQHandler 0000004E
 
 Symbol: USART1_IRQHandler
    Definitions
-      At line 460 in file startup_stm32l476xx.s
+      At line 455 in file startup_stm32l476xx.s
    Uses
       At line 191 in file startup_stm32l476xx.s
-      At line 378 in file startup_stm32l476xx.s
+      At line 373 in file startup_stm32l476xx.s
 
-USART2_IRQHandler 00000050
+USART2_IRQHandler 0000004E
 
 Symbol: USART2_IRQHandler
    Definitions
-      At line 461 in file startup_stm32l476xx.s
+      At line 456 in file startup_stm32l476xx.s
    Uses
       At line 192 in file startup_stm32l476xx.s
-      At line 379 in file startup_stm32l476xx.s
+      At line 374 in file startup_stm32l476xx.s
 
-USART3_IRQHandler 00000050
+USART3_IRQHandler 0000004E
 
 
 
@@ -1919,36 +1914,36 @@ Relocatable symbols
 
 Symbol: USART3_IRQHandler
    Definitions
-      At line 462 in file startup_stm32l476xx.s
+      At line 457 in file startup_stm32l476xx.s
    Uses
       At line 193 in file startup_stm32l476xx.s
-      At line 380 in file startup_stm32l476xx.s
+      At line 375 in file startup_stm32l476xx.s
 
-UsageFault_Handler 00000046
+UsageFault_Handler 00000044
 
 Symbol: UsageFault_Handler
    Definitions
-      At line 317 in file startup_stm32l476xx.s
+      At line 312 in file startup_stm32l476xx.s
    Uses
       At line 142 in file startup_stm32l476xx.s
-      At line 318 in file startup_stm32l476xx.s
+      At line 313 in file startup_stm32l476xx.s
 
-WWDG_IRQHandler 00000050
+WWDG_IRQHandler 0000004E
 
 Symbol: WWDG_IRQHandler
    Definitions
-      At line 423 in file startup_stm32l476xx.s
+      At line 418 in file startup_stm32l476xx.s
    Uses
       At line 154 in file startup_stm32l476xx.s
-      At line 341 in file startup_stm32l476xx.s
+      At line 336 in file startup_stm32l476xx.s
 
-__user_initial_stackheap 00000054
+__user_initial_stackheap 00000050
 
 Symbol: __user_initial_stackheap
    Definitions
-      At line 525 in file startup_stm32l476xx.s
+      At line 520 in file startup_stm32l476xx.s
    Uses
-      At line 523 in file startup_stm32l476xx.s
+      At line 518 in file startup_stm32l476xx.s
 Comment: __user_initial_stackheap used once
 96 symbols
 
@@ -1957,23 +1952,23 @@ Comment: __user_initial_stackheap used once
 ARM Macro Assembler    Page 1 Alphabetic symbol ordering
 Absolute symbols
 
-Heap_Size 00000200
+Heap_Size 00000500
 
 Symbol: Heap_Size
    Definitions
       At line 119 in file startup_stm32l476xx.s
    Uses
       At line 123 in file startup_stm32l476xx.s
-      At line 529 in file startup_stm32l476xx.s
+      At line 524 in file startup_stm32l476xx.s
 
-Stack_Size 00000400
+Stack_Size 00001000
 
 Symbol: Stack_Size
    Definitions
       At line 108 in file startup_stm32l476xx.s
    Uses
       At line 111 in file startup_stm32l476xx.s
-      At line 528 in file startup_stm32l476xx.s
+      At line 523 in file startup_stm32l476xx.s
 
 __Vectors_Size 00000188
 
@@ -2012,8 +2007,8 @@ Symbol: Image$$ER_IROM1$$RO$$Limit
    Definitions
       At line 77 in file startup_stm32l476xx.s
    Uses
-      None
-Comment: Image$$ER_IROM1$$RO$$Limit unused
+      At line 256 in file startup_stm32l476xx.s
+Comment: Image$$ER_IROM1$$RO$$Limit used once
 Image$$ER_IROM1$$RW$$Base 00000000
 
 Symbol: Image$$ER_IROM1$$RW$$Base
@@ -2122,7 +2117,7 @@ External symbols
 
       At line 98 in file startup_stm32l476xx.s
    Uses
-      At line 259 in file startup_stm32l476xx.s
+      At line 257 in file startup_stm32l476xx.s
 Comment: Image$$RW_IRAM1$$RW$$Base used once
 Image$$RW_IRAM1$$RW$$Length 00000000
 
@@ -2138,15 +2133,15 @@ Symbol: Image$$RW_IRAM1$$RW$$Limit
    Definitions
       At line 99 in file startup_stm32l476xx.s
    Uses
-      At line 260 in file startup_stm32l476xx.s
-Comment: Image$$RW_IRAM1$$RW$$Limit used once
+      None
+Comment: Image$$RW_IRAM1$$RW$$Limit unused
 Image$$RW_IRAM1$$ZI$$Base 00000000
 
 Symbol: Image$$RW_IRAM1$$ZI$$Base
    Definitions
       At line 102 in file startup_stm32l476xx.s
    Uses
-      At line 268 in file startup_stm32l476xx.s
+      At line 258 in file startup_stm32l476xx.s
 Comment: Image$$RW_IRAM1$$ZI$$Base used once
 Image$$RW_IRAM1$$ZI$$Length 00000000
 
@@ -2162,7 +2157,7 @@ Symbol: Image$$RW_IRAM1$$ZI$$Limit
    Definitions
       At line 103 in file startup_stm32l476xx.s
    Uses
-      At line 269 in file startup_stm32l476xx.s
+      At line 265 in file startup_stm32l476xx.s
 Comment: Image$$RW_IRAM1$$ZI$$Limit used once
 Load$$ER_IROM1$$Base 00000000
 
@@ -2177,30 +2172,28 @@ Load$$RW_IRAM1$$Base 00000000
 Symbol: Load$$RW_IRAM1$$Base
    Definitions
       At line 89 in file startup_stm32l476xx.s
-      At line 256 in file startup_stm32l476xx.s
    Uses
+      None
 
 
 
 ARM Macro Assembler    Page 4 Alphabetic symbol ordering
 External symbols
 
-      At line 258 in file startup_stm32l476xx.s
-Warning: Load$$RW_IRAM1$$Base multiply definedComment: Load$$RW_IRAM1$$Base use
-d once
+Comment: Load$$RW_IRAM1$$Base unused
 __main 00000000
 
 Symbol: __main
    Definitions
       At line 247 in file startup_stm32l476xx.s
    Uses
-      At line 291 in file startup_stm32l476xx.s
+      At line 286 in file startup_stm32l476xx.s
 Comment: __main used once
 __use_two_region_memory 00000000
 
 Symbol: __use_two_region_memory
    Definitions
-      At line 522 in file startup_stm32l476xx.s
+      At line 517 in file startup_stm32l476xx.s
    Uses
       None
 Comment: __use_two_region_memory unused

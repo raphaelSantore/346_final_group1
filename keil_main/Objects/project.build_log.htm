@@ -21,23 +21,26 @@ Target DLL:      STLink\ST-LINKIII-KEIL_SWO.dll V3.3.1.0
 Dialog DLL:      TCM.DLL V1.56.6.0
  
 <h2>Project:</h2>
-C:\Users\iusti\Downloads\Example_14_I2C_OLED_SSD1306-1\Example_14_I2C_OLED_SSD1306\project.uvprojx
-Project File Date:  11/17/2026
+C:\Users\iusti\Downloads\346_final_group1-stepper-motor-and-limit-switches\346_final_group1-stepper-motor-and-limit-switches\stepper motor and limit switches\project.uvprojx
+Project File Date:  12/05/2026
 
 <h2>Output:</h2>
 *** Using Compiler 'V6.24', folder: 'C:\Users\iusti\AppData\Local\Keil_v5\ARM\ARMCLANG\Bin'
-Build target 'Target 1'
-main.c(42): error: call to undeclared function 'USART_Read'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-   42 |                                 message[j] = USART_Read(USART2);
-      |                                              ^
-main.c(42): note: did you mean 'USART_Delay'?
-.\UART.h(15): note: 'USART_Delay' declared here
-   15 | void USART_Delay(uint32_t us);
-      |      ^
-1 error generated.
+Rebuild target 'Target 1'
+assembling startup_stm32l476xx.s...
+compiling SysClock.c...
+compiling limits.c...
+compiling stepper.c...
+compiling I2C.c...
+compiling ssd1306.c...
 compiling main.c...
+compiling ssd1306_fonts.c...
+compiling ssd1306_tests.c...
 compiling UART.c...
-".\Objects\project.axf" - 1 Error(s), 0 Warning(s).
+linking...
+Program Size: Code=21696 RO-data=1360 RW-data=36 ZI-data=5580  
+FromELF: creating hex file...
+".\Objects\project.axf" - 0 Error(s), 0 Warning(s).
 
 <h2>Software Packages used:</h2>
 
@@ -59,8 +62,7 @@ Package Vendor: Keil
 <h2>Collection of Component Files used:</h2>
 
    * Component: ARM::CMSIS:CORE@6.2.0
-Target not created.
-Build Time Elapsed:  00:00:00
+Build Time Elapsed:  00:00:01
 </pre>
 </body>
 </html>

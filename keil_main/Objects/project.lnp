@@ -2,6 +2,8 @@
 ".\objects\main.o"
 ".\objects\startup_stm32l476xx.o"
 ".\objects\sysclock.o"
+".\objects\stepper.o"
+".\objects\limits.o"
 ".\objects\i2c.o"
 ".\objects\ssd1306.o"
 ".\objects\ssd1306_fonts.o"
