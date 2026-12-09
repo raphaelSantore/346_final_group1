@@ -54,8 +54,6 @@ void I2C_GPIO_init(void){
 }
 
 
-
-
 void I2C_Initialization(I2C_TypeDef * I2Cx){
 
 	uint32_t OwnAddr = 0x52;

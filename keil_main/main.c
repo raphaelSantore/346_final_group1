@@ -12,6 +12,7 @@
 
 #define FAULT_CHECK_PERIOD_US  10000UL  /* Check limits every 10 ms (100 Hz) */
 #define FAULT_DEBOUNCE_COUNT   3U       /* Require 3 consecutive trips (30 ms) */
+#define BTN_DEBOUNCE_US  250000UL  /* 250 ms software debounce for blue button */
 
 #define LD2_PIN         5U
 #define CMD_BUF_LEN     64U
@@ -23,7 +24,7 @@ static volatile uint8_t rx_idx   = 0U;
 static volatile uint8_t rx_ready = 0U;
 
 /* Runtime settings */
-static uint8_t  is_homed        = 0U;
+static uint8_t  is_homed        = 1U;
 static uint8_t  backoff_pending = 0U;
 static uint8_t  is_backing_off  = 0U;
 static uint8_t  cur_mstep       = MICROSTEP; /* 16 for 1/16 stepping */
@@ -33,6 +34,9 @@ static char     fault_msg[20]   = "NONE";
 static uint8_t  limit_trip_cnt  = 0U;
 static uint8_t  home_trip_cnt   = 0U;
 
+static volatile uint8_t  blue_btn_flag  = 0U;
+static volatile uint32_t last_btn_us    = 0U;
+
 static void LD2_Init(void);
 static void Blue_Button_Init(void);
 static void TIM5_Init(void);
@@ -40,6 +44,36 @@ static void Process_Command(char *cmd);
 static void Update_OLED(void);
 static const char *State_ToStr(state_t s);
 static void Periodic_Fault_Check(void);
+
+static void Reset_Fault_And_Set_Home(void)
+{
+    __disable_irq();
+
+    /* 1. Halt any active step pulses */
+    Stepper_StopNow();
+
+    /* 2. Clear pending hardware EXTI flags & software debounce counters for limits */
+    EXTI->PR1      = (1UL << HOME_PIN) | (1UL << FAR_PIN);
+    limit_trip_cnt = 0U;
+    home_trip_cnt  = 0U;
+
+    /* 3. Clear fault state and homing flags */
+    backoff_pending = 0U;
+    is_backing_off  = 0U;
+
+    /* 4. Zero current position and mark as homed/ready */
+    Stepper_SetHomed();   /* sets position = 0 and state = READY */
+    is_homed   = 1U;
+
+    /* 5. Turn off fault LED (LD2) */
+    GPIOA->BSRR = (1UL << (LD2_PIN + 16U));
+	
+	  state = READY;
+
+    __enable_irq();
+
+    USART2_WriteString("BLUE BTN: FAULT RESET, LIMITS CLEARED, HOME SET (0.00mm)\r\n");
+}
 
 int main(void)
 {
@@ -56,10 +90,10 @@ int main(void)
     LD2_Init();
     //TIM5_Init();
     //I2C_GPIO_init();
-    //I2C_Initialization(I2C1);
+    //I2C_Initialization(I2C1); 
     UART2_Init();
     Stepper_Init();
-    Limits_Init();
+    //Limits_Init();
     Blue_Button_Init();
 
     //ssd1306_Init();
@@ -68,15 +102,22 @@ int main(void)
     //ssd1306_WriteString("P1 Ready", Font_11x18, White);
     //ssd1306_UpdateScreen();
 
-    /* Check NC limit switches at boot */
+    /* Check NC limit switches at boot 
     if (Limit_HomeTripped() || Limit_FarTripped()) {
         state = FAULT;
         strncpy(fault_msg, "BOOT LIMIT", sizeof(fault_msg) - 1U);
-    }
+    }*/
 
     USART2_WriteString("P1 Slider Ready (1/16 NEMA23)\r\n");
 
 while (1) {
+
+	//state = READY;
+	
+	if (blue_btn_flag) {
+    blue_btn_flag = 0U;
+    Reset_Fault_And_Set_Home();
+	}
         // 1. Periodic debounced fault & limit check (every 10 ms)
         if ((uint32_t)(TIM5->CNT - last_fault_us) >= FAULT_CHECK_PERIOD_US) {
             last_fault_us = TIM5->CNT;
@@ -119,13 +160,12 @@ while (1) {
 
             Process_Command(cmd_copy);
         }
-
-        /*
+         
         if ((uint32_t)(TIM5->CNT - last_oled_us) >= OLED_PERIOD_US) {
             last_oled_us = TIM5->CNT;
             Update_OLED();
         }
-        */
+        
     }
 }
 
@@ -409,10 +449,12 @@ void EXTI15_10_IRQHandler(void)
 {
     if ((EXTI->PR1 & EXTI_PR1_PIF13) != 0U) {
         EXTI->PR1 = EXTI_PR1_PIF13;
-        Stepper_StopNow();
-        backoff_pending = 0U;
-        state = FAULT;
-        strncpy(fault_msg, "E-STOP BTN", sizeof(fault_msg) - 1U);
+
+        uint32_t now = TIM5->CNT;
+        if ((uint32_t)(now - last_btn_us) >= BTN_DEBOUNCE_US) {
+            last_btn_us   = now;
+            blue_btn_flag = 1U;
+        }
     }
 }
 
