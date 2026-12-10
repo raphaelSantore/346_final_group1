@@ -425,24 +425,39 @@
               <FilePath>.\I2C.c</FilePath>
             </File>
             <File>
-              <FileName>ssd1306.c</FileName>
+              <FileName>OLED.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\ssd1306.c</FilePath>
-            </File>
-            <File>
-              <FileName>ssd1306_fonts.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\ssd1306_fonts.c</FilePath>
-            </File>
-            <File>
-              <FileName>ssd1306_tests.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\ssd1306_tests.c</FilePath>
+              <FilePath>.\OLED.c</FilePath>
             </File>
             <File>
               <FileName>UART.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\UART.c</FilePath>
+            </File>
+            <File>
+              <FileName>link.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\link.c</FilePath>
+            </File>
+            <File>
+              <FileName>encoder.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\encoder.c</FilePath>
+            </File>
+            <File>
+              <FileName>telemetry.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\telemetry.c</FilePath>
+            </File>
+            <File>
+              <FileName>cmd.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\cmd.c</FilePath>
+            </File>
+            <File>
+              <FileName>fmt.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\fmt.c</FilePath>
             </File>
             <File>
               <FileName>startup_stm32l476xx.s</FileName>

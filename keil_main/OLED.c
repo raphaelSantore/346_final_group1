@@ -1,0 +1,172 @@
+#include "stm32l476xx.h"
+#include "config.h"
+#include "OLED.h"
+#include "I2C.h"
+
+/*
+ * SSD1306 128x64, text mode: 8 rows (one page each) of 21 characters, 5x7 font.
+ *
+ * Bus budget: a page is a 4-byte command transfer plus a 129-byte data transfer,
+ * about 135 bytes * 9 bits / 400 kHz = 3.0 ms; a frame is 8 pages, about 25 ms.
+ * The pump below never waits on the bus: each main-loop pass writes TXDR only
+ * when TXIS is already set, so it costs well under 1 us of CPU per call. If the
+ * main loop is late the master just stretches SCL. Pixel bytes are generated from
+ * the text on the fly, so there is no 1 kB frame buffer.
+ */
+
+/* ' ' (0x20) to 'Z' (0x5A), 5 columns per glyph, bit 0 = top row */
+static const uint8_t font5x7[59][5] = {
+    {0x00,0x00,0x00,0x00,0x00},{0x00,0x00,0x5F,0x00,0x00},{0x00,0x07,0x00,0x07,0x00},{0x14,0x7F,0x14,0x7F,0x14},
+    {0x24,0x2A,0x7F,0x2A,0x12},{0x23,0x13,0x08,0x64,0x62},{0x36,0x49,0x55,0x22,0x50},{0x00,0x05,0x03,0x00,0x00},
+    {0x00,0x1C,0x22,0x41,0x00},{0x00,0x41,0x22,0x1C,0x00},{0x08,0x2A,0x1C,0x2A,0x08},{0x08,0x08,0x3E,0x08,0x08},
+    {0x00,0x50,0x30,0x00,0x00},{0x08,0x08,0x08,0x08,0x08},{0x00,0x60,0x60,0x00,0x00},{0x20,0x10,0x08,0x04,0x02},
+    {0x3E,0x51,0x49,0x45,0x3E},{0x00,0x42,0x7F,0x40,0x00},{0x42,0x61,0x51,0x49,0x46},{0x21,0x41,0x45,0x4B,0x31},
+    {0x18,0x14,0x12,0x7F,0x10},{0x27,0x45,0x45,0x45,0x39},{0x3C,0x4A,0x49,0x49,0x30},{0x01,0x71,0x09,0x05,0x03},
+    {0x36,0x49,0x49,0x49,0x36},{0x06,0x49,0x49,0x29,0x1E},{0x00,0x36,0x36,0x00,0x00},{0x00,0x56,0x36,0x00,0x00},
+    {0x08,0x14,0x22,0x41,0x00},{0x14,0x14,0x14,0x14,0x14},{0x00,0x41,0x22,0x14,0x08},{0x02,0x01,0x51,0x09,0x06},
+    {0x32,0x49,0x79,0x41,0x3E},{0x7E,0x11,0x11,0x11,0x7E},{0x7F,0x49,0x49,0x49,0x36},{0x3E,0x41,0x41,0x41,0x22},
+    {0x7F,0x41,0x41,0x22,0x1C},{0x7F,0x49,0x49,0x49,0x41},{0x7F,0x09,0x09,0x09,0x01},{0x3E,0x41,0x49,0x49,0x7A},
+    {0x7F,0x08,0x08,0x08,0x7F},{0x00,0x41,0x7F,0x41,0x00},{0x20,0x40,0x41,0x3F,0x01},{0x7F,0x08,0x14,0x22,0x41},
+    {0x7F,0x40,0x40,0x40,0x40},{0x7F,0x02,0x0C,0x02,0x7F},{0x7F,0x04,0x08,0x10,0x7F},{0x3E,0x41,0x41,0x41,0x3E},
+    {0x7F,0x09,0x09,0x09,0x06},{0x3E,0x41,0x51,0x21,0x5E},{0x7F,0x09,0x19,0x29,0x46},{0x46,0x49,0x49,0x49,0x31},
+    {0x01,0x01,0x7F,0x01,0x01},{0x3F,0x40,0x40,0x40,0x3F},{0x1F,0x20,0x40,0x20,0x1F},{0x3F,0x40,0x38,0x40,0x3F},
+    {0x63,0x14,0x08,0x14,0x63},{0x07,0x08,0x70,0x08,0x07},{0x61,0x51,0x49,0x45,0x43},
+};
+
+static const uint8_t init_seq[] = {
+    0x00,             /* control byte: commands follow */
+    0xAE,             /* display off */
+    0xD5, 0x80,       /* clock divide */
+    0xA8, 0x3F,       /* 64 rows */
+    0xD3, 0x00,       /* no offset */
+    0x40,             /* start line 0 */
+    0x8D, 0x14,       /* charge pump on (3.3 V module) */
+    0x20, 0x02,       /* page addressing: one page per transfer */
+    0xA1, 0xC8,       /* segment remap, COM scan down: header pins at the top */
+    0xDA, 0x12,
+    0x81, 0xCF,       /* contrast */
+    0xD9, 0xF1,
+    0xDB, 0x40,
+    0xA4, 0xA6,       /* show RAM, not inverted */
+    0xAF              /* display on */
+};
+
+typedef enum { P_IDLE, P_CMD, P_DATA } pump_t;
+
+static char     draft[OLED_ROWS][OLED_COLS];
+static uint8_t  draft_inv[OLED_ROWS];
+static char     live[OLED_ROWS][OLED_COLS];
+static uint8_t  live_inv[OLED_ROWS];
+
+static uint8_t  ok = 0;
+static pump_t   pump = P_IDLE;
+static uint32_t page = OLED_ROWS;       /* OLED_ROWS = nothing pending */
+static uint32_t idx = 0;
+static uint32_t t_start = 0;
+static uint32_t frames = 0;
+static uint8_t  cmd[4];
+
+uint8_t  OLED_Ok(void)     { return ok; }
+uint32_t OLED_Frames(void) { return frames; }
+
+void OLED_Init(void)
+{
+    uint32_t t0, r, c;
+
+    I2C1_Init();
+    t0 = TIM5->CNT;
+    while ((uint32_t)(TIM5->CNT - t0) < 100000UL) { }   /* module power-up, 100 ms */
+
+    ok = (uint8_t)(I2C1_WriteBlocking(OLED_ADDR, init_seq, sizeof(init_seq)) == 0);
+
+    for (r = 0; r < OLED_ROWS; r++) {
+        for (c = 0; c < OLED_COLS; c++) draft[r][c] = ' ';
+        draft_inv[r] = 0;
+    }
+    OLED_Show();                                          /* clear the panel */
+}
+
+void OLED_Print(uint32_t row, const char *s, uint8_t inverted)
+{
+    uint32_t c;
+    if (row >= OLED_ROWS) return;
+    for (c = 0; c < OLED_COLS; c++) {
+        char ch = *s ? *s++ : ' ';
+        if (ch >= 'a' && ch <= 'z') ch = (char)(ch - 32);
+        if (ch < ' ' || ch > 'Z') ch = ' ';
+        draft[row][c] = ch;
+    }
+    draft_inv[row] = inverted;
+}
+
+void OLED_Show(void)
+{
+    uint32_t r, c;
+    if (!ok || page < OLED_ROWS) return;     /* previous frame still going: skip this one */
+    for (r = 0; r < OLED_ROWS; r++) {
+        for (c = 0; c < OLED_COLS; c++) live[r][c] = draft[r][c];
+        live_inv[r] = draft_inv[r];
+    }
+    page = 0;
+    pump = P_IDLE;
+}
+
+static uint8_t pixel_byte(uint32_t pg, uint32_t col)
+{
+    uint8_t b = 0;
+    uint32_t ch = col / 6U, x = col % 6U;
+    if (ch < OLED_COLS && x < 5U) b = font5x7[live[pg][ch] - ' '][x];
+    return live_inv[pg] ? (uint8_t)~b : b;
+}
+
+void OLED_Task(void)
+{
+    uint32_t isr;
+
+    if (!ok || page >= OLED_ROWS) return;
+
+    isr = I2C1->ISR;
+    if (pump != P_IDLE && ((isr & (I2C_ISR_NACKF | I2C_ISR_BERR | I2C_ISR_ARLO)) ||
+                           (uint32_t)(TIM5->CNT - t_start) > 20000UL)) {
+        I2C1_Recover();                      /* drop the frame, the next one redraws everything */
+        page = OLED_ROWS;
+        pump = P_IDLE;
+        return;
+    }
+
+    switch (pump) {
+    case P_IDLE:
+        if (I2C1->ISR & I2C_ISR_BUSY) return;
+        cmd[0] = 0x00;
+        cmd[1] = (uint8_t)(0xB0U | page);
+        cmd[2] = (uint8_t)(OLED_COL_OFFSET & 0x0FU);
+        cmd[3] = (uint8_t)(0x10U | (OLED_COL_OFFSET >> 4));
+        idx = 0;
+        t_start = TIM5->CNT;
+        I2C1_Begin(OLED_ADDR, sizeof(cmd));
+        pump = P_CMD;
+        break;
+
+    case P_CMD:
+        if ((isr & I2C_ISR_TXIS) && idx < sizeof(cmd)) {
+            I2C1->TXDR = cmd[idx++];
+        } else if (isr & I2C_ISR_STOPF) {
+            I2C1->ICR = I2C_ICR_STOPCF;
+            idx = 0;
+            I2C1_Begin(OLED_ADDR, 129U);     /* 0x40 + 128 columns */
+            pump = P_DATA;
+        }
+        break;
+
+    case P_DATA:
+        if ((isr & I2C_ISR_TXIS) && idx < 129U) {
+            I2C1->TXDR = (idx == 0U) ? 0x40U : pixel_byte(page, idx - 1U);
+            idx++;
+        } else if (isr & I2C_ISR_STOPF) {
+            I2C1->ICR = I2C_ICR_STOPCF;
+            pump = P_IDLE;
+            if (++page >= OLED_ROWS) frames++;
+        }
+        break;
+    }
+}
